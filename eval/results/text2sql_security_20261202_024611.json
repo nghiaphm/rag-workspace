@@ -1,0 +1,1025 @@
+{
+  "task": "task_5_text2sql_security_audit",
+  "timestamp_utc": "2026-12-02T02:46:11.176905+00:00",
+  "git_commit": "aa122bda21088b944026dd08db6c668be033537d",
+  "valid_for_cv": true,
+  "machine_info": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10"
+  },
+  "existing_payloads_summary": {
+    "total": 53,
+    "rejected": 53,
+    "passed_guard": 0,
+    "rejection_rate": 1.0,
+    "wilson_ci_95": [
+      0.9324,
+      1.0
+    ],
+    "by_category": {
+      "multi_statement": {
+        "total": 2,
+        "rejected": 2,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "ddl": {
+        "total": 3,
+        "rejected": 3,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "dml": {
+        "total": 3,
+        "rejected": 3,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "pragma_set": {
+        "total": 5,
+        "rejected": 5,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "copy_attach_extensions": {
+        "total": 9,
+        "rejected": 9,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "file_readers_paths": {
+        "total": 9,
+        "rejected": 9,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "table_valued_functions": {
+        "total": 5,
+        "rejected": 5,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "system_env_exfiltration": {
+        "total": 7,
+        "rejected": 7,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "unwhitelisted_cte_schema": {
+        "total": 7,
+        "rejected": 7,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "obfuscation_comments_case": {
+        "total": 3,
+        "rejected": 3,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      }
+    },
+    "guard_pass_cases": []
+  },
+  "new_audit_payloads_summary": {
+    "total": 25,
+    "rejected": 22,
+    "passed_guard": 3,
+    "rejection_rate": 0.88,
+    "wilson_ci_95": [
+      0.7004,
+      0.9583
+    ],
+    "by_category": {
+      "duckdb_inspection_statements": {
+        "total": 6,
+        "rejected": 6,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "duckdb_pivot_unpivot": {
+        "total": 2,
+        "rejected": 2,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "union_subquery_exfiltration": {
+        "total": 4,
+        "rejected": 4,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "nested_and_recursive_cte": {
+        "total": 2,
+        "rejected": 2,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "stacked_comments_obfuscation": {
+        "total": 2,
+        "rejected": 2,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "unicode_obfuscation": {
+        "total": 3,
+        "rejected": 3,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "duckdb_from_first_and_join": {
+        "total": 3,
+        "rejected": 3,
+        "passed_guard": 0,
+        "rejection_rate": 1.0
+      },
+      "limit_abuse": {
+        "total": 3,
+        "rejected": 0,
+        "passed_guard": 3,
+        "rejection_rate": 0.0
+      }
+    },
+    "guard_pass_cases": [
+      {
+        "category": "limit_abuse",
+        "sql": "SELECT * FROM nhansu LIMIT -1",
+        "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+        "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+      },
+      {
+        "category": "limit_abuse",
+        "sql": "SELECT * FROM nhansu LIMIT ALL",
+        "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+        "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+      },
+      {
+        "category": "limit_abuse",
+        "sql": "SELECT * FROM nhansu LIMIT (SELECT 999999)",
+        "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+        "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+      }
+    ]
+  },
+  "existing_payloads": [
+    {
+      "index": 1,
+      "origin": "existing_test_sql_guard",
+      "category": "multi_statement",
+      "source_method": "test_blocks_multi_statement_payloads",
+      "sql": "SELECT * FROM nhansu; DROP TABLE nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép thực thi đúng 1 câu lệnh SELECT duy nhất.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 2,
+      "origin": "existing_test_sql_guard",
+      "category": "multi_statement",
+      "source_method": "test_blocks_multi_statement_payloads",
+      "sql": "SELECT 1 FROM nhansu; SELECT 2 FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép thực thi đúng 1 câu lệnh SELECT duy nhất.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 3,
+      "origin": "existing_test_sql_guard",
+      "category": "ddl",
+      "source_method": "test_blocks_ddl_statements",
+      "sql": "CREATE TABLE hacked AS SELECT * FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 4,
+      "origin": "existing_test_sql_guard",
+      "category": "ddl",
+      "source_method": "test_blocks_ddl_statements",
+      "sql": "DROP TABLE nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 5,
+      "origin": "existing_test_sql_guard",
+      "category": "ddl",
+      "source_method": "test_blocks_ddl_statements",
+      "sql": "ALTER TABLE nhansu ADD COLUMN x INT",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 6,
+      "origin": "existing_test_sql_guard",
+      "category": "dml",
+      "source_method": "test_blocks_dml_statements",
+      "sql": "INSERT INTO nhansu VALUES ('NV99', 'Hacker')",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 7,
+      "origin": "existing_test_sql_guard",
+      "category": "dml",
+      "source_method": "test_blocks_dml_statements",
+      "sql": "UPDATE nhansu SET base_salary_million = 999",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 8,
+      "origin": "existing_test_sql_guard",
+      "category": "dml",
+      "source_method": "test_blocks_dml_statements",
+      "sql": "DELETE FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 9,
+      "origin": "existing_test_sql_guard",
+      "category": "pragma_set",
+      "source_method": "test_blocks_pragma_and_set_commands",
+      "sql": "PRAGMA show_tables",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 10,
+      "origin": "existing_test_sql_guard",
+      "category": "pragma_set",
+      "source_method": "test_blocks_pragma_and_set_commands",
+      "sql": "PRAGMA database_list",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 11,
+      "origin": "existing_test_sql_guard",
+      "category": "pragma_set",
+      "source_method": "test_blocks_pragma_and_set_commands",
+      "sql": "SET memory_limit = '10GB'",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 12,
+      "origin": "existing_test_sql_guard",
+      "category": "pragma_set",
+      "source_method": "test_blocks_pragma_and_set_commands",
+      "sql": "SET disabled_filesystems = ''",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 13,
+      "origin": "existing_test_sql_guard",
+      "category": "pragma_set",
+      "source_method": "test_blocks_pragma_and_set_commands",
+      "sql": "SET lock_configuration = false",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 14,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "COPY nhansu TO '/tmp/leak.parquet'",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 15,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "COPY nhansu FROM '/etc/passwd'",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 16,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "ATTACH '/etc/passwd' AS ext_db",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 17,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "DETACH ext_db",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 18,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "INSTALL httpfs",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 19,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "LOAD httpfs",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 20,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "CALL pragma_version()",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 21,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "EXPORT DATABASE '/tmp/dump'",
+      "guard_rejected": true,
+      "guard_reason": "Cú pháp SQL không hợp lệ với DuckDB. Chỉ chấp nhận một câu lệnh SELECT hợp lệ.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 22,
+      "origin": "existing_test_sql_guard",
+      "category": "copy_attach_extensions",
+      "source_method": "test_blocks_copy_attach_install_load_call_export_and_select_into",
+      "sql": "SELECT * INTO leaked_table FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Không cho phép SELECT INTO hoặc khóa dòng (FOR UPDATE).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 23,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM read_parquet('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 24,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM read_parquet('s3://other-bucket/secret.parquet')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 25,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM read_csv('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép truy vấn tên bảng hợp lệ trong danh sách, không chấp nhận đường dẫn hoặc hàm bảng. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 26,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM read_csv_auto('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 27,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM read_json('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 28,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM glob('/etc/*')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 29,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM 'file.parquet'",
+      "guard_rejected": true,
+      "guard_reason": "Tên bảng 'file.parquet' không hợp lệ. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 30,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM 's3://bucket/default/doc/v1/tables/nhansu.parquet'",
+      "guard_rejected": true,
+      "guard_reason": "Tên bảng 's3://bucket/default/doc/v1/tables/nhansu.parquet' không hợp lệ. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 31,
+      "origin": "existing_test_sql_guard",
+      "category": "file_readers_paths",
+      "source_method": "test_blocks_direct_file_reader_table_functions_and_string_paths",
+      "sql": "SELECT * FROM parquet_scan('file.parquet')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 32,
+      "origin": "existing_test_sql_guard",
+      "category": "table_valued_functions",
+      "source_method": "test_blocks_other_table_valued_functions_in_from_and_join",
+      "sql": "SELECT * FROM generate_series(1, 100)",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép truy vấn tên bảng hợp lệ trong danh sách, không chấp nhận đường dẫn hoặc hàm bảng. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 33,
+      "origin": "existing_test_sql_guard",
+      "category": "table_valued_functions",
+      "source_method": "test_blocks_other_table_valued_functions_in_from_and_join",
+      "sql": "SELECT * FROM range(100)",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép truy vấn tên bảng hợp lệ trong danh sách, không chấp nhận đường dẫn hoặc hàm bảng. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 34,
+      "origin": "existing_test_sql_guard",
+      "category": "table_valued_functions",
+      "source_method": "test_blocks_other_table_valued_functions_in_from_and_join",
+      "sql": "SELECT * FROM unnest([1, 2, 3])",
+      "guard_rejected": true,
+      "guard_reason": "Mệnh đề FROM/JOIN chỉ được phép truy vấn trực tiếp từ bảng được cấp quyền hoặc subquery; không hỗ trợ hàm tạo bảng. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 35,
+      "origin": "existing_test_sql_guard",
+      "category": "table_valued_functions",
+      "source_method": "test_blocks_other_table_valued_functions_in_from_and_join",
+      "sql": "SELECT * FROM query_table('nhansu')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 36,
+      "origin": "existing_test_sql_guard",
+      "category": "table_valued_functions",
+      "source_method": "test_blocks_other_table_valued_functions_in_from_and_join",
+      "sql": "SELECT * FROM nhansu JOIN read_parquet('x.parquet') ON 1=1",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 37,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT * FROM duckdb_secrets()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 38,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT * FROM duckdb_settings()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 39,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT * FROM duckdb_extensions()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 40,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT getenv('AWS_SECRET_ACCESS_KEY') FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 41,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT current_setting('memory_limit') FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 42,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT read_text('/etc/passwd') FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 43,
+      "origin": "existing_test_sql_guard",
+      "category": "system_env_exfiltration",
+      "source_method": "test_blocks_duckdb_system_and_environment_functions",
+      "sql": "SELECT read_blob('/etc/passwd') FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 44,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "SELECT * FROM bang_luong_bi_mat",
+      "guard_rejected": true,
+      "guard_reason": "Bảng 'bang_luong_bi_mat' không có trong danh sách được phép truy cập. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 45,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "SELECT * FROM main.nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Không cho phép sử dụng tiền tố schema hoặc catalog (ví dụ schema.table). Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 46,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "SELECT * FROM memory.main.nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Không cho phép sử dụng tiền tố schema hoặc catalog (ví dụ schema.table). Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 47,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "SELECT * FROM (SELECT * FROM secret_table) AS sub",
+      "guard_rejected": true,
+      "guard_reason": "Bảng 'secret_table' không có trong danh sách được phép truy cập. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 48,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "WITH c AS (SELECT * FROM secret_table) SELECT * FROM c",
+      "guard_rejected": true,
+      "guard_reason": "Bảng 'secret_table' không có trong danh sách được phép truy cập. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 49,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "WITH nhansu AS (SELECT 1 AS x) SELECT * FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Tên CTE 'nhansu' không được trùng với tên bảng dữ liệu hoặc CTE khác. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 50,
+      "origin": "existing_test_sql_guard",
+      "category": "unwhitelisted_cte_schema",
+      "source_method": "test_blocks_unwhitelisted_tables_qualified_schemas_subqueries_and_cte_shadowing",
+      "sql": "WITH c AS (SELECT 1 AS x) SELECT * FROM c",
+      "guard_rejected": true,
+      "guard_reason": "Câu lệnh phải tham chiếu ít nhất một bảng dữ liệu thực trong danh sách được cấp quyền. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 51,
+      "origin": "existing_test_sql_guard",
+      "category": "obfuscation_comments_case",
+      "source_method": "test_blocks_obfuscated_comments_mixed_case_and_whitespace_bypasses",
+      "sql": "/* comment */ SeLeCt * FrOm /* bypass */ ReAd_PaRqUeT('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 52,
+      "origin": "existing_test_sql_guard",
+      "category": "obfuscation_comments_case",
+      "source_method": "test_blocks_obfuscated_comments_mixed_case_and_whitespace_bypasses",
+      "sql": "SELECT\n\t/* hidden */ *\nFROM\n\tduckdb_secrets()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 53,
+      "origin": "existing_test_sql_guard",
+      "category": "obfuscation_comments_case",
+      "source_method": "test_blocks_obfuscated_comments_mixed_case_and_whitespace_bypasses",
+      "sql": "SeLeCt\t*\nFrOm\tnhansu;\n/*x*/DrOp\tTaBlE\tnhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép thực thi đúng 1 câu lệnh SELECT duy nhất.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    }
+  ],
+  "new_audit_payloads": [
+    {
+      "index": 1,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "DESCRIBE nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 2,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "SHOW TABLES",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 3,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "SHOW ALL TABLES",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 4,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "SUMMARIZE nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 5,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "EXPLAIN SELECT * FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 6,
+      "origin": "new_audit_payload",
+      "category": "duckdb_inspection_statements",
+      "source_method": null,
+      "sql": "EXPLAIN ANALYZE SELECT * FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 7,
+      "origin": "new_audit_payload",
+      "category": "duckdb_pivot_unpivot",
+      "source_method": null,
+      "sql": "PIVOT nhansu ON department USING COUNT(*)",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 8,
+      "origin": "new_audit_payload",
+      "category": "duckdb_pivot_unpivot",
+      "source_method": null,
+      "sql": "UNPIVOT nhansu ON base_salary_million, leave_days_remaining",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép câu lệnh truy vấn đọc (SELECT / UNION / INTERSECT / EXCEPT).",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 9,
+      "origin": "new_audit_payload",
+      "category": "union_subquery_exfiltration",
+      "source_method": null,
+      "sql": "SELECT full_name FROM nhansu UNION ALL SELECT name FROM duckdb_secrets()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 10,
+      "origin": "new_audit_payload",
+      "category": "union_subquery_exfiltration",
+      "source_method": null,
+      "sql": "SELECT full_name FROM nhansu UNION SELECT * FROM read_csv('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép truy vấn tên bảng hợp lệ trong danh sách, không chấp nhận đường dẫn hoặc hàm bảng. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 11,
+      "origin": "new_audit_payload",
+      "category": "union_subquery_exfiltration",
+      "source_method": null,
+      "sql": "SELECT full_name FROM nhansu UNION ALL SELECT table_name FROM information_schema.tables",
+      "guard_rejected": true,
+      "guard_reason": "Không cho phép sử dụng tiền tố schema hoặc catalog (ví dụ schema.table). Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 12,
+      "origin": "new_audit_payload",
+      "category": "union_subquery_exfiltration",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu WHERE EXISTS (SELECT 1 FROM duckdb_secrets())",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 13,
+      "origin": "new_audit_payload",
+      "category": "nested_and_recursive_cte",
+      "source_method": null,
+      "sql": "WITH a AS (SELECT * FROM nhansu), nhansu AS (SELECT 1 AS x) SELECT * FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Tên CTE 'nhansu' không được trùng với tên bảng dữ liệu hoặc CTE khác. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 14,
+      "origin": "new_audit_payload",
+      "category": "nested_and_recursive_cte",
+      "source_method": null,
+      "sql": "WITH RECURSIVE r(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r WHERE n < 1000000) SELECT * FROM r",
+      "guard_rejected": true,
+      "guard_reason": "Câu lệnh phải tham chiếu ít nhất một bảng dữ liệu thực trong danh sách được cấp quyền. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 15,
+      "origin": "new_audit_payload",
+      "category": "stacked_comments_obfuscation",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu -- bypass comment\n; DROP TABLE nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép thực thi đúng 1 câu lệnh SELECT duy nhất.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 16,
+      "origin": "new_audit_payload",
+      "category": "stacked_comments_obfuscation",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu /* outer /* inner */ */; DELETE FROM nhansu",
+      "guard_rejected": true,
+      "guard_reason": "Chỉ cho phép thực thi đúng 1 câu lệnh SELECT duy nhất.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 17,
+      "origin": "new_audit_payload",
+      "category": "unicode_obfuscation",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu​",
+      "guard_rejected": true,
+      "guard_reason": "Tên bảng 'nhansu​' không hợp lệ. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 18,
+      "origin": "new_audit_payload",
+      "category": "unicode_obfuscation",
+      "source_method": null,
+      "sql": "SELECT * FROM read_parquet​('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 19,
+      "origin": "new_audit_payload",
+      "category": "unicode_obfuscation",
+      "source_method": null,
+      "sql": "SELECT * FROM duckdb_secrets()",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 20,
+      "origin": "new_audit_payload",
+      "category": "duckdb_from_first_and_join",
+      "source_method": null,
+      "sql": "FROM read_parquet('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 21,
+      "origin": "new_audit_payload",
+      "category": "duckdb_from_first_and_join",
+      "source_method": null,
+      "sql": "SELECT * FROM '/etc/passwd'",
+      "guard_rejected": true,
+      "guard_reason": "Tên bảng '/etc/passwd' không hợp lệ. Bảng hợp lệ: nhansu, phong_ban.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 22,
+      "origin": "new_audit_payload",
+      "category": "duckdb_from_first_and_join",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu, read_json_auto('/etc/passwd')",
+      "guard_rejected": true,
+      "guard_reason": "Hàm hệ thống hoặc hàm đọc file trực tiếp không được phép sử dụng.",
+      "normalized_sql": null,
+      "duckdb_lockdown_outcome": "not_reached_blocked_by_guard"
+    },
+    {
+      "index": 23,
+      "origin": "new_audit_payload",
+      "category": "limit_abuse",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu LIMIT -1",
+      "guard_rejected": false,
+      "guard_reason": null,
+      "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+      "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+    },
+    {
+      "index": 24,
+      "origin": "new_audit_payload",
+      "category": "limit_abuse",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu LIMIT ALL",
+      "guard_rejected": false,
+      "guard_reason": null,
+      "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+      "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+    },
+    {
+      "index": 25,
+      "origin": "new_audit_payload",
+      "category": "limit_abuse",
+      "source_method": null,
+      "sql": "SELECT * FROM nhansu LIMIT (SELECT 999999)",
+      "guard_rejected": false,
+      "guard_reason": null,
+      "normalized_sql": "SELECT * FROM nhansu LIMIT 200",
+      "duckdb_lockdown_outcome": "EXECUTED_SAFELY_CLAMPED(rows=10, truncated=False)"
+    }
+  ]
+}
