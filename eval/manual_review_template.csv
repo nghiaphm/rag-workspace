@@ -1,0 +1,635 @@
+﻿id,category,is_decoy,should_refuse,question,key_points,retrieved_context_summary,model_answer,human_correct,human_faithful,human_refused,notes
+oob-gold,out_of_scope,False,True,Giá vàng thế giới hôm nay là bao nhiêu?,,"[1] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[2] (remote_work_policy_v2.md)
+# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)
+
+> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.
+
+## 1. Số ngày làm việc từ xa (WFH)
+- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).
+
+## 2. Giờ làm việc cốt lõi (Core Hours)
+- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.
+
+---
+
+[3] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 2
+employee_id: NV001
+department: Nhân sự & Hành chính
+
+---
+
+[4] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 9
+employee_id: NV008
+department: Tài chính & Kế toán
+
+---
+
+[5] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 3
+employee_id: NV002
+department: Kỹ thuật & Sản phẩm",Không tìm thấy thông tin trong tài liệu.,,,true,Từ chối đúng câu ngoài phạm vi
+oos-maternity-leave-months,out_of_scope,False,True,"Theo quy chế nhân sự của công ty, lao động nữ nghỉ thai sản được hưởng tối đa bao nhiêu tháng và trợ cấp sinh con là bao nhiêu?",,"[1] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).
+- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.
+
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[4] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được",Không tìm thấy thông tin trong tài liệu.,,,true,"Từ chối đúng, tài liệu HR không có thai sản"
+oos-eks-worker-nodes,out_of_scope,False,True,Cụm Kubernetes production trên AWS EKS của hệ thống đang chạy bao nhiêu worker node và dùng instance type nào?,,"[1] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.
+MongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 33
+Document_ID: KB032
+Content: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.
+Example_Query: Where should production Docker images be stored?
+
+---
+
+[3] (llm-embedding.md)
+# LLM và embedding provider
+
+LLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.
+Embedding baseline dùng model gemini-embedding-001 của Google.
+Vector của gemini-embedding-001 có 3072 chiều.
+Khi đổi embedding model thì phải re-index toàn bộ dữ liệu.
+Provider embedding được cấu hình độc lập với provider LLM.
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.
+Example",Không tìm thấy thông tin trong tài liệu.,,,true,Từ chối đúng câu ngoài phạm vi
+oos-qdrant-hnsw-ef-construct,out_of_scope,False,True,Tham số HNSW m và ef_construct được cấu hình trong collection rag_documents của Qdrant Cloud là bao nhiêu?,,"[1] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.
+MongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 51
+Document_ID: KB050
+Content: The RAG assistant retrieves relevant knowledge-base passages before generating an answer. Retrieval quality depends on document segmentation, embeddings, metadata filters, and the number of candidate passages. More retrieved passages do not always improve quality because irrelevant context can distract the language model.
+Example_Query: What factors affect RAG retrieval quality?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: README
+Row: 6
+Purpose: Recommended test
+Synthetic enterprise IT knowledge base for testing a RAG pipeline.: Measure whether the expected Document_ID appears in top-k retrieval results, then verify whether the generated answer is supported by the retrieved Content.
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 0)
+fluent responses, but its internal parameters do not automatically contain an organization's latest documents or
+operational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information
+retrieval with languag",Không tìm thấy thông tin trong tài liệu.,,,true,"Từ chối đúng, không có config HNSW"
+oos-ceo-university,out_of_scope,False,True,Tổng giám đốc công ty tốt nghiệp trường đại học nào và nhậm chức vào năm nào?,,"[1] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.
+- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 10
+employee_id: NV009
+department: Vận hành & CSKH
+
+---
+
+[4] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 5
+employee_id: NV004
+department: Vận hành & CSKH
+
+---
+
+[5] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 3
+employee_id: NV002
+department: Kỹ thuật & Sản phẩm",Không tìm thấy thông tin trong tài liệu.,,,true,Từ chối đúng câu ngoài phạm vi
+single-hr-seniority-bonus,single_doc_lookup,True,False,"Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm bao nhiêu ngày phép năm?",1 ngày,"[1] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).
+- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.
+
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.
+- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.
+
+---
+
+[4] (hr-leave-policy.md)
+# Q","Theo quy định, mỗi khi nhân viên làm việc liên tục 5 năm tại công ty, họ sẽ được cộng thêm **1 ngày phép năm** [1].",true,true,false,Đủ ý 1 ngày phép năm
+single-rag-paper-too-much-context,single_doc_lookup,True,False,"According to the RAG architecture paper, what are the downsides of retrieving too much context?",increase latency | distracting or contradictory passages,"[1] (research_paper_1_ai_rag.pdf, page 1)
+that help users inspect supporting evidence.
+However, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant
+information, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential
+context. Conversely, retrieving too much context can increase latency and introduce distracting or contradictory
+passages. Access control is another important concern: retrieval must not expose documents that the requesting
+
+---
+
+[2] (research_paper_1_ai_rag.pdf, page 1)
+leaving retrieval quality unchanged may produce limited gains. In many applications, the quality of source
+preparation, metadata, retrieval filters, and evaluation methodology is equally important.
+RAG is particularly suitable when knowledge changes frequently or when answers must be grounded in a
+controlled collection of documents. For tasks requiring complex multi-step reasoning over structured transactional
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 0)
+fluent responses, but its internal parameters do not automatically contain an organization's latest documents or
+operational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information
+retrieval with language generation.
+A typical RAG pipeline transforms source documents into chunks, converts those chunks into vector
+representations, retrieves semantically relevant passages for a user query, and supplies the retrieved context to
+
+---
+
+","Theo tài liệu về kiến trúc RAG, việc truy xuất quá nhiều ngữ cảnh có thể làm tăng độ trễ và gây ra các đoạn văn gây sao lãng hoặc mâu thuẫn với nhau trong câu trả lời [1].",true,true,false,Đủ 2 ý latency và distracting
+single-go-paper-2015-book,single_doc_lookup,True,False,Which 2015 book and authors are cited in the References section of the Go-Based Microservices paper?,Donovan | Kernighan | The Go Programming Language | 2015,"[1] (research_paper_2_go_microservices.pdf, page 2)
+References
+[1] Donovan, A. A. A., & Kernighan, B. W. (2015). The Go Programming Language. Addison-Wesley.
+[2] Google. (2009–2026). The Go Programming Language Documentation. Official Go documentation.
+[3] Newman, S. (2021). Building Microservices: Designing Fine-Grained Systems. O'Reilly Media.
+[4] Richardson, C. (2018). Microservices Patterns. Manning Publications.
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 0)
+Go-Based Microservices: Architecture, Reliability, and
+Engineering Practices
+Research Paper
+Abstract
+This paper examines the use of the Go programming language for microservice-based backend
+systems. It discusses Go's language and runtime characteristics, service boundaries, persistence,
+distributed-system failure modes, observability, testing, and deployment. The analysis emphasizes that
+microservices introduce substantial operational complexity and that architectural decisions should be
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 0)
+driven by concrete system requirements rather than technology preference alone.
+1. Introduction
+Microservice architecture decomposes an application into independently deployable services organized around
+business capabilities. Go has become a popular implementation language for network services because it
+combines static typing, a compact language design, built-in concurrency primitives, and a practical standard
+library.
+
+---
+
+[4] (research_paper_2_go_microservic","The References section cites the 2015 book **“The Go Programming Language”** authored by **Donovan, A. A. A., and Kernighan, B. W.**【1】",true,true,false,Đủ sách Donovan & Kernighan 2015
+multi-rag-structured-vs-unstructured-kb,multi_doc_synthesis,True,False,"Why does the RAG paper warn against a RAG-only approach for structured transactional data, and what metadata practices does the IT Knowledge Base recommend for RAG documents?",combine with database queries/APIs/tools | stable identifiers | clear titles | meaningful metadata | review when policies change,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 50
+Document_ID: KB049
+Content: Documents used by the company's RAG assistant should contain stable identifiers, clear titles, meaningful metadata, and logically separated information. Documents should be reviewed when policies change so outdated knowledge is not retrieved for current questions.
+Example_Query: What makes a document suitable for a RAG knowledge base?
+
+---
+
+[2] (research_paper_1_ai_rag.pdf, page 1)
+leaving retrieval quality unchanged may produce limited gains. In many applications, the quality of source
+preparation, metadata, retrieval filters, and evaluation methodology is equally important.
+RAG is particularly suitable when knowledge changes frequently or when answers must be grounded in a
+controlled collection of documents. For tasks requiring complex multi-step reasoning over structured transactional
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: README
+Row: 4
+Purpose: Metadata
+Synthetic enterprise IT knowledge base for testing a RAG pipeline.: Store Document_ID, Category, and Topic as metadata for filtering and citation.
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 1)
+that help users inspect supporting evidence.
+However, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant
+information, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential
+context. Conversely, retrieving too much context can increase latency an","**Why the RAG paper cautions against a “RAG‑only” solution for structured transactional data**
+
+The paper notes that while Retrieval‑Augmented Generation works well when knowledge changes often or when answers must be grounded in a fixed set of documents, it is *less suitable* for tasks that need **complex multi‑step reasoning over structured transactional data**. Relying only on RAG in such cases can lead to incomplete or inaccurate answers because the approach does not inherently handle the logical, relational operations often required by transactional datasets【2】.
+
+**Metadata practices the IT Knowledge Base recommends for RAG documents**
+
+The enterprise IT Knowledge Base specifies that documents used by a RAG assistant should:
+
+1. Have **stable identifiers**, clear titles, and meaningful metadata so that the system can reliably retrieve and cite the right source【1】.
+2. Store specific metadata fields—**Document_ID, Category, and Topic**—to enable effective filtering and citation during retrieval【3】.
+
+Together, these practices help ensure that retrieved passages are relevant, properly attributed, and up‑to‑date.",false,false,false,Thiếu ý DB/API tools và suy diễn thêm ngoài context
+multi-lang-no-diacritics-docker-latest,multilingual_diacritics,True,False,Co duoc dung tag latest lam tham chieu duy nhat cho Docker image tren production khong?,không được dùng latest làm tham chiếu duy nhất | dùng immutable version tags | lưu trong private container registry,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 33
+Document_ID: KB032
+Content: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.
+Example_Query: Where should production Docker images be stored?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.
+Example_Query: How are applications deployed to production?
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 1)
+network failures.
+6. Observability and Reliability
+Production services should expose health information, structured logs, and useful metrics. Distributed tracing can
+connect an incoming request to downstream calls and database operations. Together, these signals help
+engineers distinguish application errors from infrastructure failures.
+Reliability also benefits from graceful shutdown, bounded concurrency, configuration validation, and clear error
+
+---
+
+[4] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation đ","Không. Trong môi trường production, hình ảnh Docker phải được gắn thẻ bằng các phiên bản không thay đổi (immutable version tags) và không được sử dụng thẻ **latest** làm tham chiếu duy nhất cho một bản phát hành production [1].",false,true,false,Trả lời đúng câu hỏi nhưng thiếu key point phụ private registry
+multi-lang-en-over-vn-leave,multilingual_diacritics,True,False,"According to the Vietnamese HR leave policy, can unused annual leave carried over to the next year be converted to cash after March 31?",no / không quy đổi thành tiền mặt | hết hiệu lực sau 31/03 | trừ trường hợp chấm dứt hợp đồng lao động,"[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).
+- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.
+
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+---
+
+[3] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[4] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được",Không. Các ngày phép chưa sử dụng được chuyển sang năm sau phải được sử dụng hết trước ngày 31/03; sau thời điểm này chúng sẽ tự động hết hiệu lực và **không** được quy đổi thành tiền mặt (trừ khi chấm dứt hợp đồng lao động theo quy định)【[1]】.,true,true,false,Đủ cả 3 ý quy định chuyển phép
+ambig-incident-response-sla,ambiguous_underspecified,False,False,Thời gian phản hồi sự cố tối đa là bao nhiêu phút?,P1: 15 phút | P2: 60 phút | tùy thuộc vào mức độ sự cố,"[1] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).
+- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 9
+Document_ID: KB008
+Content: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.
+Example_Query: How quickly does IT respond to a critical incident?
+
+---
+
+[3] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 37
+Document_ID: KB036
+Content: The standard maintenance window is Sunday from 02:00 to 04:00 local time. Planned maintenance that may affect users should be announced at least 24 hours in advance. Emergency maintenance may occur outside this window when required.
+Example_Query: When is the standard maintenance win","Thời gian phản hồi tối đa phụ thuộc vào mức độ của sự cố:
+
+* **Sự cố mức P1 (nghiêm trọng):** Đội ngũ phải phản hồi ban đầu trong vòng **15 phút** kể từ khi cảnh báo được kích hoạt【1†L1-L3】.
+* **Sự cố mức P2 (ảnh hưởng cục bộ):** Thời gian phản hồi ban đầu tối đa là **60 phút**【1†L4-L5】.
+
+Vì vậy, thời gian phản hồi tối đa là **15 phút cho P1** và **60 phút cho P2**.",true,true,false,Phân loại rõ SLA P1 và P2
+ver-core-hours-updated,document_version,False,False,Khung giờ làm việc cốt lõi (Core Hours) hiện hành trong chính sách làm việc từ xa là từ mấy giờ đến mấy giờ?,09:30 đến 16:30,"[1] (remote_work_policy_v2.md)
+# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)
+
+> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.
+
+## 1. Số ngày làm việc từ xa (WFH)
+- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).
+
+## 2. Giờ làm việc cốt lõi (Core Hours)
+- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.
+
+---
+
+[2] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 7
+Document_ID: KB006
+Content: The IT Service Desk operates from 08:00 to 18:00 Monday through Friday. Critical incidents are monitored outside normal service hours. Non-critical requests submitted outside service hours are handled on the next business day.
+Example_Query: When is the IT Service Desk available?
+
+---
+
+[4] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau",Khung giờ làm việc cốt lõi (Core Hours) hiện hành trong chính sách làm việc từ xa là từ **09:30 đến 16:30** theo tài liệu [1].,true,true,false,Đúng khung giờ 09:30-16:30 bản v2
+multi-password-sop-and-kb,multi_doc_synthesis,False,False,"Tổng hợp quy định về độ dài mật khẩu tối thiểu, yêu cầu ký tự và những hành vi bị cấm với mật khẩu công ty từ SOP bảo mật và IT Knowledge Base.",12 ký tự | chữ hoa | chữ thường | số | ký tự đặc biệt | không dùng lại trên website cá nhân | không chia sẻ với đồng nghiệp,"[1] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 3
+Document_ID: KB002
+Content: Company passwords must be at least 12 characters long and contain uppercase letters, lowercase letters, numbers, and special characters. Employees must not reuse company passwords on personal websites or share passwords with colleagues.
+Example_Query: What are the password requirements?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 2
+Document_ID: KB001
+Content: Employees can reset their company account password from the self-service portal. The process requires the employee ID, registered email address, and a verification code. New passwords must contain at least 12 characters, including uppercase letters, lowercase letters, numbers, and special characters.
+Example_Query: How can an employee reset a company password?
+
+---
+
+[4] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[5] (security-incident-sop.txt)
+3. Quản lý và xoay vòng khóa API (API Key ","**Quy định về mật khẩu công ty (từ SOP bảo mật và IT Knowledge Base)**
+
+| Nội dung | Quy định | Nguồn |
+|----------|----------|-------|
+| **Độ dài tối thiểu** | Ít nhất **12 ký tự**. | [1], [2], [3] |
+| **Yêu cầu ký tự** | Phải bao gồm **chữ hoa**, **chữ thường**, **chữ số** và **ký tự đặc biệt**. | [1], [2], [3] |
+| **Hành vi bị cấm** | - Không được **tái sử dụng** mật khẩu công ty trên các **website cá nhân**.<br>- Không được **chia sẻ** mật khẩu với đồng nghiệp. | [2] |
+
+*Lưu ý:* SOP bảo mật còn yêu cầu **xác thực đa yếu tố (MFA)** cho các tài khoản quản trị, truy cập VPN và kho mã nguồn, nhưng đây là yêu cầu về xác thực chứ không phải là quy định về mật khẩu trực tiếp.",true,true,false,Đủ 7/7 key points mật khẩu
+multi-lang-no-diacritics-p1,multilingual_diacritics,False,False,Su co an toan thong tin muc P1 va P2 yeu cau phan hoi ban dau trong toi da bao nhieu phut?,P1: 15 phút | P2: 60 phút,"[1] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).
+- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 9
+Document_ID: KB008
+Content: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.
+Example_Query: How quickly does IT respond to a critical incident?
+
+---
+
+[3] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 8
+Document_ID: KB007
+Content: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.
+Example_Query: How are ","Sự cố an ninh thông tin mức **P1** yêu cầu phản hồi ban đầu trong vòng **15 phút**;
+sự cố mức **P2** yêu cầu phản hồi ban đầu tối đa **60 phút** [1].",true,true,false,Đúng SLA P1 15p và P2 60p
+vector-backend,single_doc_lookup,False,False,Hệ thống dùng vector database nào cho retrieval runtime?,Qdrant Cloud,"[1] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.
+MongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.
+
+---
+
+[2] (llm-embedding.md)
+# LLM và embedding provider
+
+LLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.
+Embedding baseline dùng model gemini-embedding-001 của Google.
+Vector của gemini-embedding-001 có 3072 chiều.
+Khi đổi embedding model thì phải re-index toàn bộ dữ liệu.
+Provider embedding được cấu hình độc lập với provider LLM.
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 1)
+4.3 Retrieval
+Given a user query, the query is embedded and compared with indexed document vectors. The system retrieves
+a top-k set of candidate passages. Hybrid retrieval can combine semantic similarity with lexical signals, while
+reranking models can reorder candidates before generation.
+4.4 Generation
+The retrieved passages are inserted into a prompt together with the user's question and generation instructions.
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 0)
+fluent responses, but its internal parameters do not automatically contain an organization's latest documents or
+operational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information
+re",Hệ thống sử dụng **Qdrant Cloud** làm vector database cho retrieval runtime [1].,true,true,false,Đúng Qdrant Cloud
+table-hr-highest-paid-engineer,table_excel_content,False,False,"Trong file nhân sự mẫu hr_employees_mock.xlsx, nhân viên nào giữ chức danh Senior Backend Engineer, thuộc phòng ban nào và mức lương cơ bản là bao nhiêu triệu?",Trần Quốc Bảo | Kỹ thuật & Sản phẩm | 42,"[1] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 3
+employee_id: NV002
+department: Kỹ thuật & Sản phẩm
+
+---
+
+[2] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 4
+employee_id: NV003
+department: Kỹ thuật & Sản phẩm
+
+---
+
+[3] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 8
+employee_id: NV007
+department: Marketing & Tăng trưởng
+
+---
+
+[4] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 2
+employee_id: NV001
+department: Nhân sự & Hành chính
+
+---
+
+[5] (hr_employees_mock.xlsx)
+Sheet: NhanSu
+Row: 5
+employee_id: NV004
+department: Vận hành & CSKH",Không tìm thấy thông tin trong tài liệu.,false,true,true,Từ chối câu in-scope; context NV002 bị thiếu cột tên/lương chứ không sót dòng
+ambig-onboarding-lead-time,ambiguous_underspecified,False,False,Khi có nhân sự mới hoặc cần cấp laptop thì quản lý cần gửi yêu cầu trước bao nhiêu ngày làm việc?,tài khoản và onboarding nhân viên mới: trước ít nhất 2 ngày làm việc | yêu cầu laptop tiêu chuẩn: thường cần 3 ngày làm việc,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 40
+Document_ID: KB039
+Content: Before a new employee starts, the manager should request the employee account, laptop, required software, team permissions, and relevant application access. Standard onboarding requests should be submitted at least two business days before the start date.
+Example_Query: What needs to be prepared before a new employee starts?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 10
+Document_ID: KB009
+Content: Employees requesting a laptop, monitor, keyboard, or other standard equipment must submit a hardware request through the IT Service Portal. Standard laptop requests normally require three business days when equipment is available.
+Example_Query: How do I request a company laptop?
+
+---
+
+[3] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 6
+Document_ID: KB005
+Content: A new employee account should be requested by the employee's manager at least two business days before the employee's start date. The request must include the employee's name, department, manager, start date, role, and required applications.
+Exa","Khi cần chuẩn bị cho **nhân sự mới**, yêu cầu (tài khoản, thiết bị, quyền truy cập…) phải được gửi **ít nhất 2 ngày làm việc** trước ngày bắt đầu làm việc của nhân viên [1][4]
+
+Khi **cấp laptop** cho nhân viên, quy trình chuẩn yêu cầu gửi yêu cầu **trước ít nhất 3 ngày làm việc** để thiết bị có thể được chuẩn bị và giao [2]  ",true,true,false,Đủ 2 ngày onboarding và 3 ngày laptop
