@@ -36,6 +36,8 @@ from app.conversations.history import ConversationHistoryLoader, HistoryTurn
 from app.chat.events import ProviderStreamChunk
 from app.chat.query_rewriting import (
     QueryRewriteResult,
+    RewriteMetrics,
+    RewriteStatus,
     create_query_rewriter,
 )
 from app.rag.llm import get_grader_llm, get_llm
@@ -185,10 +187,20 @@ async def prepare_rag_request_from_components(
         )
         t0 = time.perf_counter()
         with active_trace.span("query_rewrite", input={"question": question}) as span:
-            rewriter = query_rewriter or create_query_rewriter(settings)
-            rewrite = await rewriter.rewrite(
-                question, history_budget.history_turns
-            )
+            if query_rewriter is None and not getattr(settings, "query_rewrite_enabled", True):
+                rewrite = QueryRewriteResult(
+                    original_query=question,
+                    retrieval_query=question,
+                    rewritten=False,
+                    status=RewriteStatus.SKIPPED_INDEPENDENT,
+                    dependency_reason="disabled_by_config",
+                    metrics=RewriteMetrics(0, 0.0, 0, 0, 0, "none"),
+                )
+            else:
+                rewriter = query_rewriter or create_query_rewriter(settings)
+                rewrite = await rewriter.rewrite(
+                    question, history_budget.history_turns
+                )
             span.set_output({"retrieval_query": rewrite.retrieval_query})
             span.set_attribute("mode", getattr(rewrite.metrics, "mode", "unknown"))
         metrics.record_stage_duration(stage="rewrite", duration_seconds=time.perf_counter() - t0)

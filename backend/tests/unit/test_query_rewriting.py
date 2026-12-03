@@ -189,6 +189,29 @@ class QueryRewriterTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(error_result.metrics.provider_calls, 1)
         self.assertEqual(timeout_result.metrics.provider_calls, 1)
 
+    async def test_pipeline_skips_rewriting_when_query_rewrite_enabled_is_false(self):
+        from unittest.mock import MagicMock, patch
+        from app.chat.pipeline import prepare_rag_request_from_components
+        from tests._test_env import override_settings
+
+        mock_retriever = MagicMock()
+        mock_retriever.invoke.return_value = []
+        with (
+            override_settings(query_rewrite_enabled=False, corrective_rag_enabled=False),
+            patch("app.chat.pipeline.create_query_rewriter") as mock_create,
+        ):
+            prepared = await prepare_rag_request_from_components(
+                "Còn bảo hành của nó?",
+                history_turns=(_turn(),),
+                active_version_ids=("ver-1",),
+                retriever=mock_retriever,
+            )
+        mock_create.assert_not_called()
+        self.assertIsNotNone(prepared.rewrite)
+        self.assertFalse(prepared.rewrite.rewritten)
+        self.assertEqual(prepared.rewrite.dependency_reason, "disabled_by_config")
+        self.assertEqual(prepared.rewrite.retrieval_query, "Còn bảo hành của nó?")
+
 
 if __name__ == "__main__":
     unittest.main()
