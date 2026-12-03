@@ -143,8 +143,20 @@ Every check in the table below runs offline without calling Groq, Gemini, or liv
 
 ---
 
+## Evaluation & benchmarks
+
+Reproducible RAG retrieval ablations, independent LLM-judge answer quality evaluations, SSE end-to-end latency breakdowns, Agentic Text-to-SQL benchmarks, and `sqlglot` AST security audits live under `eval/` with committed JSON artifacts in `eval/results/`.
+
+- Full methodology, results tables, limitations, and 1-to-1 artifact citations: [EVALUATION.md](EVALUATION.md)
+- Non-overlapping test counts (`858` behavioral, `9` AST architecture, `64` OpenAPI contract): [docs/TESTING.md](docs/TESTING.md)
+- Fast offline sanity check: `python eval/run_all.py --quick` (or `make eval-quick`)
+
+---
+
 ## Related documentation
 
+- [Evaluation Report](EVALUATION.md): Reproducible benchmark results, Wilson CIs, limitations, and CV-safe citations.
+- [Testing & Verification Counts](docs/TESTING.md): Mutually exclusive test buckets and live collection script (`scripts/count_tests.py`).
 - [Backend README](backend/README.md): Modular monolith layers, API endpoints, complete `.env.example` variable reference, and evaluation tooling.
 - [Frontend README](frontend/README.md): Next.js App Router pages, SSE client, HR Portal isolation, mock mode, and QA commands.
 - [Demo Runbook](docs/DEMO-RUNBOOK.md): Safe demo seeding (`seed_demo_workspace.py`) and end-to-end demo scripts.

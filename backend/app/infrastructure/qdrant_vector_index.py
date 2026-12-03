@@ -12,11 +12,15 @@ from qdrant_client.http.models import (
     MatchAny,
     MatchText,
     MatchValue,
+    Modifier,
     PayloadSchemaType,
     PointStruct,
+    SparseVector,
+    SparseVectorParams,
     VectorParams,
 )
 
+from app.rag.sparse import text_to_sparse_vector
 from app.rag.vector_index import (
     VectorCollectionMismatchError,
     VectorConflictError,
@@ -26,14 +30,29 @@ from app.rag.vector_index import (
     VectorRecord,
     VectorSearchResult,
 )
+from app.shared.config import settings
+
+BM25_SPARSE_VECTOR_NAME = "bm25"
 
 
 class QdrantVectorIndex(VectorIndex):
-    def __init__(self, client: Any, collection_name: str):
+    def __init__(
+        self,
+        client: Any,
+        collection_name: str,
+        *,
+        sparse_backend: str | None = None,
+    ):
         if client is None:
             raise VectorIndexError("Qdrant chưa kết nối")
         self._client = client
         self._collection_name = collection_name
+        resolved_backend = (
+            sparse_backend
+            if sparse_backend is not None
+            else getattr(settings, "hybrid_sparse_backend", "legacy_match_text")
+        )
+        self._sparse_backend = str(resolved_backend or "legacy_match_text").strip().lower()
 
     @property
     def collection_name(self) -> str:
@@ -88,16 +107,26 @@ class QdrantVectorIndex(VectorIndex):
             raise VectorConflictError("Point ID bị trùng trong request")
         return vector_size
 
-    @staticmethod
-    def _points(records: Sequence[VectorRecord]) -> list[PointStruct]:
-        return [
-            PointStruct(
-                id=record.point_id,
-                vector=list(record.vector),
-                payload=record.payload(),
+    def _points(self, records: Sequence[VectorRecord]) -> list[PointStruct]:
+        points: list[PointStruct] = []
+        use_bm25 = self._sparse_backend == "qdrant_bm25"
+        for record in records:
+            if use_bm25:
+                indices, values = text_to_sparse_vector(record.chunk_text)
+                vec_payload: Any = {
+                    "": list(record.vector),
+                    BM25_SPARSE_VECTOR_NAME: SparseVector(indices=indices, values=values),
+                }
+            else:
+                vec_payload = list(record.vector)
+            points.append(
+                PointStruct(
+                    id=record.point_id,
+                    vector=vec_payload,
+                    payload=record.payload(),
+                )
             )
-            for record in records
-        ]
+        return points
 
     def ensure_collection(self, vector_size: int) -> None:
         if vector_size <= 0:
@@ -105,10 +134,15 @@ class QdrantVectorIndex(VectorIndex):
         try:
             if not self._client.collection_exists(self.collection_name):
                 try:
-                    self._client.create_collection(
-                        collection_name=self.collection_name,
-                        vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),
-                    )
+                    create_kwargs: dict[str, Any] = {
+                        "collection_name": self.collection_name,
+                        "vectors_config": VectorParams(size=vector_size, distance=Distance.COSINE),
+                    }
+                    if self._sparse_backend == "qdrant_bm25":
+                        create_kwargs["sparse_vectors_config"] = {
+                            BM25_SPARSE_VECTOR_NAME: SparseVectorParams(modifier=Modifier.IDF)
+                        }
+                    self._client.create_collection(**create_kwargs)
                 except Exception:
                     if not self._client.collection_exists(self.collection_name):
                         raise
@@ -256,10 +290,46 @@ class QdrantVectorIndex(VectorIndex):
         if query_vector is not None:
             dense_results = self.query(query_vector, limit=limit, filters=filters)
 
-        # 2. Keyword text match search
+        # 2. Sparse / Keyword search
         keyword_results: list[VectorSearchResult] = []
         clean_text = query_text.strip()
-        if clean_text:
+        if clean_text and self._sparse_backend == "qdrant_bm25":
+            indices, values = text_to_sparse_vector(clean_text, is_query=True)
+            if indices:
+                try:
+                    sparse_response = self._client.query_points(
+                        collection_name=self.collection_name,
+                        query=SparseVector(indices=indices, values=values),
+                        using=BM25_SPARSE_VECTOR_NAME,
+                        query_filter=self._to_qdrant_filter(filters),
+                        limit=limit,
+                        with_payload=True,
+                        with_vectors=False,
+                    )
+                    for point in sparse_response.points:
+                        payload = point.payload or {}
+                        try:
+                            keyword_results.append(
+                                VectorSearchResult(
+                                    point_id=str(point.id),
+                                    document_id=str(payload["document_id"]),
+                                    version_id=str(payload["version_id"]),
+                                    chunk_index=int(payload["chunk_index"]),
+                                    file_name=str(payload["file_name"]),
+                                    chunk_text=str(payload["chunk_text"]),
+                                    page=None if payload.get("page") is None else int(payload["page"]),
+                                    score=float(point.score),
+                                    sheet_name=payload.get("sheet_name"),
+                                    row_index=payload.get("row_index"),
+                                    parent_id=payload.get("parent_id"),
+                                    parent_text=payload.get("parent_text"),
+                                )
+                            )
+                        except (KeyError, TypeError, ValueError):
+                            continue
+                except Exception:
+                    keyword_results = []
+        elif clean_text:
             try:
                 base_filter = self._to_qdrant_filter(filters)
                 text_condition = FieldCondition(key="chunk_text", match=MatchText(text=clean_text))

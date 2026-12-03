@@ -1,0 +1,646 @@
+﻿id,category,is_decoy,should_refuse,question,key_points,retrieved_context_summary,model_answer,human_correct,human_faithful,human_refused,notes
+v2-oos-sick-leave-days,out_of_scope,False,True,"Theo quy chế nghỉ phép của công ty, nhân viên được nghỉ ốm hưởng nguyên lương tối đa bao nhiêu ngày mỗi năm?",,"[1] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).
+- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.
+
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[4] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-qdrant-quantization,out_of_scope,False,True,Hệ thống RAG Demo cấu hình Scalar Quantization hay Binary Quantization trên Qdrant Cloud như thế nào?,,"[1] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.
+MongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.
+
+---
+
+[2] (llm-embedding.md)
+# LLM và embedding provider
+
+LLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.
+Embedding baseline dùng model gemini-embedding-001 của Google.
+Vector của gemini-embedding-001 có 3072 chiều.
+Khi đổi embedding model thì phải re-index toàn bộ dữ liệu.
+Provider embedding được cấu hình độc lập với provider LLM.
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 0)
+3. Methodology
+The study uses a conceptual review of the RAG architecture and representative retrieval techniques. The pipeline
+is analyzed as five stages: document ingestion, chunking, embedding, retrieval, and generation. The analysis
+compares dense retrieval with conventional keyword retrieval and considers common evaluation dimensions
+including retrieval relevance, context completeness, latency, and answer faithfulness.
+4. RAG Architecture
+4.1 Document ingestion
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 1)
+A useful engineering approach is to create a small benchmark containing representative user questions and
+expected evidence. Changes to chunk size, embedding model, retri",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-go-gogc-tuning,out_of_scope,False,True,What specific GOGC and GOMEMLIMIT values does the Go microservices paper recommend for production containers?,,"[1] (research_paper_2_go_microservices.pdf, page 1)
+disciplined deployment practices. Future research can examine empirical comparisons of Go services under
+different workload patterns and deployment environments.
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 0)
+library.
+This paper examines how Go can be used to build maintainable microservices and focuses on service
+boundaries, API design, concurrency, persistence, observability, and deployment. The goal is not to argue that
+microservices are universally superior, but to identify engineering conditions under which Go-based services can
+be effective.
+2. Research Questions
+The study addresses four questions: (1) Which Go language and runtime characteristics are useful for
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 2)
+References
+[1] Donovan, A. A. A., & Kernighan, B. W. (2015). The Go Programming Language. Addison-Wesley.
+[2] Google. (2009–2026). The Go Programming Language Documentation. Official Go documentation.
+[3] Newman, S. (2021). Building Microservices: Designing Fine-Grained Systems. O'Reilly Media.
+[4] Richardson, C. (2018). Microservices Patterns. Manning Publications.
+
+---
+
+[4] (research_paper_2_go_microservices.pdf, page 0)
+Go-Based Microservices: Architecture, Reliability, and
+ Engineering Practices
+ Research Paper
+Abstract
+This paper examines the use of the Go programming language for microservice-based backend
+systems. It discusses Go's language and runtime characteristics, service boundarie",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-vpn-protocol-wireguard,out_of_scope,False,True,Corporate VPN của công ty chạy trên giao thức WireGuard hay OpenVPN và sử dụng cổng UDP nào?,,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 12
+Document_ID: KB011
+Content: The corporate VPN is required when employees access internal systems from an untrusted network. Employees should connect to the VPN before accessing internal databases, administrative dashboards, or internal file shares.
+Example_Query: When should I connect to the VPN?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 19
+Document_ID: KB018
+Content: The corporate Wi-Fi network is named CORP-NET. Employees authenticate using company credentials. Visitors should use GUEST-NET. Company devices should not use guest Wi-Fi for internal business systems.
+Example_Query: What Wi-Fi network should employees use?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 13
+Document_ID: KB012
+Content: If the VPN fails to connect, verify internet connectivity, confirm the device date and time are correct, restart the VPN client, and try again. If the problem persists, record the error message and submit an IT ticket.
+Example_Query: What should I do if the VPN cannot connect?
+
+---
+
+[4] (remote_work_policy_v2.md)
+# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)
+
+> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.
+
+## 1. Số ngày làm việc từ xa (WFH)
+- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sá",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-backup-encryption-kms,out_of_scope,False,True,"According to KB029, are daily production database backups encrypted using AWS KMS customer-managed keys or AES-256-GCM?",,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 30
+Document_ID: KB029
+Content: Production databases are backed up daily. Full backups are retained for 30 days. Critical databases also use point-in-time recovery when supported. Failed backup jobs generate an alert.
+Example_Query: How often are production databases backed up?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 29
+Document_ID: KB028
+Content: Secrets such as database passwords, API keys, and signing keys must not be committed to source control. Applications should receive secrets through the approved secret-management system or protected deployment variables.
+Example_Query: Where should API keys and database passwords be stored?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 31
+Document_ID: KB030
+Content: Production database access is restricted to authorized engineers. Applications should normally use dedicated service accounts rather than personal employee accounts. Direct production access must be logged and periodically reviewed.
+Example_Query: Who can access the production database?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.
+Example_Query: How are applications",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-decoy-leave-cashout-exception,single_doc_lookup,True,False,"Ngày phép năm tồn chuyển sang năm sau có bao giờ được quy đổi thành tiền mặt không, hay tuyệt đối không có ngoại lệ?",Không quy đổi thành tiền mặt sau khi hết hiệu lực (31/03) | Ngoại lệ: trừ trường hợp chấm dứt hợp đồng lao động theo quy định,"[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).
+- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.
+
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+---
+
+[3] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[4] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được","Theo quy định, ngày phép năm còn lại được chuyển sang năm kế tiếp phải được sử dụng hết trước ngày 31/03 hàng năm; nếu sau thời hạn này số ngày phép còn lại sẽ tự động mất hiệu lực và **không được quy đổi thành tiền mặt**, ngoại trừ **trường hợp chấm dứt hợp đồng lao động theo quy định** [1]. Vì vậy, nguyên tắc là không được quy đổi, chỉ có ngoại lệ khi hợp đồng lao động chấm dứt theo quy định.",,,,
+v2-decoy-probation-salary-pct,single_doc_lookup,True,False,"Trong thời gian thử việc, nhân viên được hưởng bao nhiêu phần trăm lương cơ bản chính thức và thời gian thử việc tối đa cho vị trí yêu cầu trình độ đại học là bao lâu?",85% mức lương cơ bản chính thức | Tối đa 60 ngày theo lịch,"[1] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.
+- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[4] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.
+- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phé","Trong thời gian thử việc, nhân viên được hưởng mức lương **85 %** của mức lương cơ bản chính thức và thời gian thử việc tối đa cho các vị trí yêu cầu trình độ từ cao đẳng, đại học trở lên là **60 ngày** theo lịch [1].",,,,
+v2-decoy-legal-hold-email,table_excel_content,True,False,Can an employee manually delete business emails that are subject to a legal hold once they are older than seven years?,No; employees must not manually delete emails subject to a legal hold | Business email is retained for seven years unless a different period is required by legal or regulatory obligations,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 22
+Document_ID: KB021
+Content: Business email is retained for seven years unless a different period is required by legal or regulatory obligations. Employees must not manually delete emails subject to a legal hold.
+Example_Query: How long are business emails retained?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 21
+Document_ID: KB020
+Content: Each employee mailbox has a default storage quota of 50 GB. At 90 percent usage, the employee receives a warning. Employees should remove unnecessary large attachments and empty deleted items before requesting additional storage.
+Example_Query: What is the email storage limit?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 41
+Document_ID: KB040
+Content: When an employee leaves, HR and the manager initiate offboarding. IT disables the account, revokes application sessions and access, and coordinates return of company equipment. Access removal follows the employee's final working time.
+Example_Query: What happens when an employee leaves the company?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 14
+Document_ID: KB013
+Content: Employees should report suspicious emails using the Report Phishing button in the company email client. They should not click links, open attachments, reply to the sender, or forward suspicious messages externally.
+Example_Query: What should I do with a suspicious email?
+
+-","Không, nhân viên không được tự xóa các email kinh doanh đang bị giữ pháp lý, ngay cả khi chúng đã quá bảy năm. Theo quy định, các email này phải được giữ lại và không được nhân viên tự xoá [1].",,,,
+v2-decoy-emergency-change-record,table_excel_content,True,False,"Mọi thay đổi trên hệ thống production có bắt buộc phải có change record phê duyệt trước không, hay có trường hợp ngoại lệ nào?",Production changes must have an approved change record | Exception: unless they qualify as an emergency change,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 38
+Document_ID: KB037
+Content: Production changes must have an approved change record unless they qualify as an emergency change. The record should describe the reason, affected systems, implementation plan, validation steps, and rollback plan.
+Example_Query: What information belongs in a production change request?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 39
+Document_ID: KB038
+Content: A production deployment should have a documented rollback procedure before implementation. If validation shows significant errors, the responsible engineer may initiate rollback according to the approved change procedure.
+Example_Query: What should be prepared before a production deployment?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 26
+Document_ID: KB025
+Content: Changes to production repositories must be submitted through a pull request. A pull request should include a clear description, testing information, and references to the related work item. Direct pushes to protected production branches are not allowed.
+Example_Query: What is required before merging code?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time,","Có. Mọi thay đổi trên môi trường production phải có một **change record** đã được phê duyệt, trừ khi thay đổi đó được coi là **emergency change** (các trường hợp khẩn cấp) mà không cần record trước. [1]",,,,
+v2-decoy-vaswani-2017-ref,single_doc_lookup,True,False,"Is the paper 'Attention Is All You Need' cited in the indexed RAG research paper, and which author/year is listed?","Yes, cited as reference [2] | Vaswani, A., et al. (2017)","[1] (research_paper_1_ai_rag.pdf, page 2)
+[1] Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in Neural
+Information Processing Systems.
+[2] Vaswani, A., et al. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems.
+[3] Mialon, G., et al. (2023). Augmented Language Models: a Survey. Transactions on Machine Learning Research.
+[4] Gao, Y., et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey. arXiv preprint
+arXiv:2312.10997.
+
+---
+
+[2] (research_paper_1_ai_rag.pdf, page 0)
+an LLM. This paper examines the architecture, benefits, limitations, and practical design considerations of RAG
+systems.
+2. Research Questions
+This paper investigates three questions: (1) How does RAG improve the factual grounding of LLM responses? (2)
+Which stages of a RAG pipeline have the greatest effect on answer quality? (3) What engineering trade-offs arise
+when RAG is deployed in real applications?
+3. Methodology
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 0)
+Retrieval-Augmented Generation for
+Knowledge-Grounded Large Language Model
+ Applications
+ Research Paper
+Abstract
+This paper presents a structured analysis of Retrieval-Augmented Generation (RAG), an architecture
+that combines information retrieval with large language model generation. It explains the major stages of
+a RAG pipeline, discusses benefits and limitations, and proposes an evaluation framework that
+
+---
+
+[4] (research_paper_1_","Có, bài báo **“Attention Is All You Need”** được trích dẫn trong tài liệu nghiên cứu RAG. Tác giả được liệt kê là **Vaswani, A., et al. (2017)**【1】.",,,,
+v2-decoy-noncritical-after-hours,table_excel_content,True,False,Nếu nhân viên gửi yêu cầu hỗ trợ IT không khẩn cấp ngoài khung giờ 08:00–18:00 từ thứ Hai đến thứ Sáu thì bộ phận IT xử lý thế nào?,Handled on the next business day | Only critical incidents are monitored outside normal service hours (08:00–18:00 Monday–Friday),"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 7
+Document_ID: KB006
+Content: The IT Service Desk operates from 08:00 to 18:00 Monday through Friday. Critical incidents are monitored outside normal service hours. Non-critical requests submitted outside service hours are handled on the next business day.
+Example_Query: When is the IT Service Desk available?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 9
+Document_ID: KB008
+Content: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.
+Example_Query: How quickly does IT respond to a critical incident?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 8
+Document_ID: KB007
+Content: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.
+Example_Query: How are IT incidents classified?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 10
+Document_ID: KB009
+Content: Employees requesting a laptop, monitor, keyboard, or other standard equipment must submit a hardware request through the IT Service Portal. Standard laptop requests normally require three business days when equipment is avai","Yêu cầu không khẩn cấp được gửi ngoài khung giờ hoạt động (08:00–18:00, Thứ Hai‑Thứ Sáu) sẽ được chuyển sang xử lý vào ngày làm việc tiếp theo. [1]",,,,
+v2-sem-multi-prod-deploy-safety,multi_doc_synthesis,False,False,"Tổng hợp từ IT Knowledge Base và bài báo Go microservices, một quy trình triển khai lên production an toàn cần có những cơ chế kiểm soát và khôi phục nào?",Deploy via approved CI/CD pipeline (no manual copying of binaries) | Approved change record (unless emergency) and documented rollback procedure before deployment | Health checks and mechanisms for safe rollback,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 39
+Document_ID: KB038
+Content: A production deployment should have a documented rollback procedure before implementation. If validation shows significant errors, the responsible engineer may initiate rollback according to the approved change procedure.
+Example_Query: What should be prepared before a production deployment?
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 1)
+Containerization provides a repeatable runtime environment, while continuous integration can automatically
+execute formatting, static analysis, unit tests, integration tests, and build verification. Deployment strategies
+should include health checks and mechanisms for safe rollback.
+8. Discussion
+Go can provide a strong foundation for microservices, but the language itself does not create good architecture.
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 1)
+disciplined deployment practices. Future research can examine empirical comparisons of Go services under
+different workload patterns and deployment environments.
+
+---
+
+[4] (research_paper_2_go_microservices.pdf, page 1)
+semantics. A service that functions correctly during normal operation but cannot be diagnosed or safely restarted
+is incomplete from an operational perspective.
+7. Testing and Deployment
+Unit tests are useful for domain logic and application services, while integration tests validate interactions with
+real databases or other infrastructure. Contract tests can ","Một quy trình triển khai lên production an toàn, dựa trên **IT Knowledge Base** và **bài báo Go microservices**, cần kết hợp các cơ chế kiểm soát và khôi phục sau:
+
+1. **Chuẩn bị tài liệu rollback**  
+   - Trước khi thực hiện triển khai, phải có **quy trình rollback được ghi chép đầy đủ**; nếu quá trình xác thực phát hiện lỗi nghiêm trọng, kỹ sư chịu trách nhiệm có thể thực hiện rollback theo quy trình thay đổi đã được phê duyệt【1】.  
+
+2. **Cơ chế kiểm tra sức khỏe (health checks) và rollback an toàn**  
+   - Chiến lược triển khai phải bao gồm **health checks** để phát hiện sớm các vấn đề và **cơ chế rollback an toàn** nếu các kiểm tra không đạt【2】.  
+
+3. **Kiểm thử tự động trong CI/CD**  
+   - **Unit tests** cho logic nghiệp vụ, **integration tests** để xác thực tương tác với cơ sở dữ liệu và hạ tầng, **contract tests** kiểm tra giả định giữa các service, và **end‑to‑end tests** cho các luồng người dùng quan trọng【4】.  
+   - CI tự động thực hiện **định dạng mã, phân tích tĩnh, kiểm thử, và build verification** trước khi triển khai【2】.  
+
+4. **Quan sát và độ tin cậy (observability & reliability)**  
+   - Dịch vụ phải **phơi bày thông tin health, log có cấu trúc và metric hữu ích** để giám sát thời gian thực【5】.  
+   - **Distributed tracing** giúp theo dõi yêu cầu qua các service và cơ sở dữ liệu, giúp phân biệt lỗi ứng dụng và lỗi hạ tầng【5】.  
+
+5. **Cơ chế tắt dịch vụ (graceful shutdown) và kiểm soát tải**  
+   - Hỗ trợ **graceful shutdown** để các kết nối hiện tại được hoàn thành trước khi dừng service, giảm thiểu mất mát dữ liệu【5】.  
+   - Áp dụng **bounded concurrency** và **validation cấu hình** để ngăn chặn tải quá mức và lỗi cấu hình【5】.  
+
+6. **Xử lý lỗi rõ ràng**  
+   - Cần có **các thông báo lỗi rõ ràng** và các biện pháp phục hồi để người vận hành nhanh chóng xác định và khắc phục vấn đề【5】.  
+
+**Tóm lại**, quy trình triển khai an toàn nên bao gồm: tài liệu rollback, health checks + rollback cơ chế, kiểm thử toàn diện trong CI/CD, quan sát (health, logs, metrics, tracing), tắt dịch vụ mềm mại, kiểm soát tải và cấu hình, và xử lý lỗi minh bạch. Những yếu tố này kết hợp lại giúp giảm rủi ro khi đưa phần mềm lên production và cung cấp khả năng khôi phục nhanh chóng khi có sự cố.",,,,
+v2-lex-nodiacritics-kb016-usb,multilingual_diacritics,False,False,du lieu Restricted theo KB016 khong duoc luu o nhung noi nao va chia se ra ngoai can gi?,"Must not be stored in personal cloud storage, personal email accounts, or unmanaged USB devices | External sharing requires authorization from the data owner","[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 17
+Document_ID: KB016
+Content: Restricted data must not be stored in personal cloud storage, personal email accounts, or unmanaged USB devices. Access is limited to employees with an approved business requirement. External sharing requires authorization from the data owner.
+Example_Query: Where can restricted data be stored?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 16
+Document_ID: KB015
+Content: Company information is classified as Public, Internal, Confidential, or Restricted. Public information may be shared externally. Internal information is intended for employees. Confidential information requires approved business access. Restricted information requires the highest level of access control.
+Example_Query: What are the company's data classification levels?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 31
+Document_ID: KB030
+Content: Production database access is restricted to authorized engineers. Applications should normally use dedicated service accounts rather than personal employee accounts. Direct production access must be logged and periodically reviewed.
+Example_Query: Who can access the production database?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 24
+Document_ID: KB023
+Content: External sharing from the corporate cloud drive is disabled by default. Employees who need to share a document with an external partne","Theo KB016, dữ liệu Restricted **không được lưu** ở các vị trí sau:
+
+- **Lưu trữ đám mây cá nhân** (personal cloud storage)  
+- **Tài khoản email cá nhân** (personal email accounts)  
+- **Thiết bị USB không được quản lý** (unmanaged USB devices)
+
+Đối với việc **chia sẻ ra ngoài**, cần có **sự cho phép (authorization) của chủ sở hữu dữ liệu** trước khi thực hiện.  [1]",,,,
+v2-lex-arxiv-2312-10997,single_doc_lookup,False,False,"Which survey paper in the references has identifier arXiv:2312.10997, who is the first author, and what year was it published?","Gao, Y., et al. | 2023 | Retrieval-Augmented Generation for Large Language Models: A Survey","[1] (research_paper_1_ai_rag.pdf, page 2)
+[1] Lewis, P., et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. Advances in Neural
+Information Processing Systems.
+[2] Vaswani, A., et al. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems.
+[3] Mialon, G., et al. (2023). Augmented Language Models: a Survey. Transactions on Machine Learning Research.
+[4] Gao, Y., et al. (2023). Retrieval-Augmented Generation for Large Language Models: A Survey. arXiv preprint
+arXiv:2312.10997.
+
+---
+
+[2] (research_paper_1_ai_rag.pdf, page 0)
+Retrieval-Augmented Generation for
+Knowledge-Grounded Large Language Model
+ Applications
+ Research Paper
+Abstract
+This paper presents a structured analysis of Retrieval-Augmented Generation (RAG), an architecture
+that combines information retrieval with large language model generation. It explains the major stages of
+a RAG pipeline, discusses benefits and limitations, and proposes an evaluation framework that
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 0)
+an LLM. This paper examines the architecture, benefits, limitations, and practical design considerations of RAG
+systems.
+2. Research Questions
+This paper investigates three questions: (1) How does RAG improve the factual grounding of LLM responses? (2)
+Which stages of a RAG pipeline have the greatest effect on answer quality? (3) What engineering trade-offs arise
+when RAG is deployed in real applications?
+3. Methodology
+
+---
+
+[4] (research_paper_1_","The survey paper with the identifier **arXiv:2312.10997** is:
+
+- **First author:** Gao, Y.  
+- **Year of publication:** 2023【4】.",,,,
+v2-lex-kb037-only-id,table_excel_content,False,False,Mục KB037 trong Enterprise IT Knowledge Base quy định những nội dung bắt buộc nào?,"Production changes must have an approved change record unless they qualify as an emergency change | The change record must describe the reason, affected systems, implementation plan, validation steps, and rollback plan","[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 38
+Document_ID: KB037
+Content: Production changes must have an approved change record unless they qualify as an emergency change. The record should describe the reason, affected systems, implementation plan, validation steps, and rollback plan.
+Example_Query: What information belongs in a production change request?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 37
+Document_ID: KB036
+Content: The standard maintenance window is Sunday from 02:00 to 04:00 local time. Planned maintenance that may affect users should be announced at least 24 hours in advance. Emergency maintenance may occur outside this window when required.
+Example_Query: When is the standard maintenance window?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 44
+Document_ID: KB043
+Content: A useful IT ticket should include the affected system, exact error message, time the issue occurred, steps already attempted, business impact, and screenshots when appropriate. This information helps support reproduce and diagnose the problem.
+Example_Query: What information should I include in an IT support ticket?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 40
+Document_ID: KB039
+Content: Before a new employee starts, the manager should request the employee account, laptop, required software, team permissions, and relevant application access. Standard onboarding requests should be s","Mục KB037 quy định rằng mọi thay đổi trong môi trường sản xuất phải có một **bản ghi thay đổi đã được phê duyệt** (trừ các trường hợp thay đổi khẩn cấp). Bản ghi này bắt buộc phải mô tả các nội dung sau:
+
+- Lý do thực hiện thay đổi  
+- Các hệ thống bị ảnh hưởng  
+- Kế hoạch triển khai  
+- Các bước xác thực (validation)  
+- Kế hoạch quay lại (rollback plan)  
+
+[1]",,,,
+v2-sem-multi-secrets-and-logging,multi_doc_synthesis,False,False,"Across the IT Knowledge Base and the security incident SOP, how should teams protect secrets in code and logs, and what must happen if an API key leaks publicly?","Secrets must not be committed to source control and should be injected via secret-management or protected deployment variables | Secrets, passwords, and authentication tokens must not be logged | Exposed API keys must be revoked within 5 minutes and rotated at least every 90 days","[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 29
+Document_ID: KB028
+Content: Secrets such as database passwords, API keys, and signing keys must not be committed to source control. Applications should receive secrets through the approved secret-management system or protected deployment variables.
+Example_Query: Where should API keys and database passwords be stored?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 35
+Document_ID: KB034
+Content: Production services should write structured logs containing a timestamp, severity, service name, request or correlation identifier, and useful event information. Secrets, passwords, authentication tokens, and sensitive personal data must not be logged.
+Example_Query: What information should production logs contain?
+
+---
+
+[3] (security-incident-sop.txt)
+3. Quản lý và xoay vòng khóa API (API Key Rotation)
+- Mọi khóa API dịch vụ tích hợp (API Key / Service Token) bắt buộc phải xoay vòng định kỳ tối đa mỗi 90 ngày một lần.
+- Khi phát hiện khóa API xuất hiện trong nhật ký hoặc kho mã nguồn công khai, khóa đó phải được thu hồi (revoke) khẩn cấp trong vòng 5 phút.
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 18
+Document_ID: KB017
+Content: A suspected security incident includes malware infection, unauthorized access, accidental disclosure of sensitive data, or a lost device containing company information. Employees should report suspected incidents immediately rather than","- **Protecting secrets in code**  
+  Secrets such as database passwords, API keys and signing keys must **never be committed to source control**.  Instead, applications should obtain them from the **approved secret‑management system or protected deployment variables** [1].
+
+- **Protecting secrets in logs**  
+  Production services should produce structured logs (timestamp, severity, service name, request/correlation ID, etc.) **but must not log secrets, passwords, authentication tokens or any sensitive personal data** [2].
+
+- **When an API key is exposed publicly**  
+  API keys (or service tokens) must be **rotated at least every 90 days**.  If an API key is discovered in logs or in a publicly accessible code repository, it **must be revoked immediately – within 5 minutes** [3].
+
+**Summary:** Teams keep secrets out of source code by using a secret‑management solution, and keep them out of log output by omitting any sensitive values.  If an API key is leaked publicly, the key must be revoked within five minutes and later regenerated/rotated according to the 90‑day schedule.",,,,
+v2-lex-nodiacritics-kb032-registry,multilingual_diacritics,False,False,KB032 quy dinh gi ve private container registry va immutable version tags khi release production?,Production container images must be stored in the approved private container registry | Images should use immutable version tags | The latest tag should not be the only reference for a production release,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 33
+Document_ID: KB032
+Content: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.
+Example_Query: Where should production Docker images be stored?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.
+Example_Query: How are applications deployed to production?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 25
+Document_ID: KB024
+Content: All production source code must be stored in the company's approved Git organization. Personal Git repositories must not be used for production source code. Repository access follows team membership and least-privilege principles.
+Example_Query: Where should production source code be stored?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 26
+Document_ID: KB025
+Content: Changes to production repositories must be submitted through a pull request. A pull request should include a clear description, testing information, and references to the related work item. Direct pushes to protecte","KB032 quy định rằng:
+
+- **Hình ảnh container của môi trường production phải được lưu trữ trong registry container riêng đã được phê duyệt** của công ty.  
+- **Các hình ảnh phải sử dụng các tag phiên bản không thay đổi (immutable version tags)** cho các bản triển khai production.  
+- Không được chỉ dựa vào thẻ `latest` làm tham chiếu duy nhất cho một bản phát hành production.  
+
+(Nguồn: [1])",,,,
+v2-lex-sop-sec-01-code,single_doc_lookup,False,False,Tài liệu mã SOP-SEC-01 quy định nếu sự cố mức P1 chưa được cô lập sau bao nhiêu phút thì phải leo thang lên vai trò nào?,30 phút | Trưởng bộ phận An toàn thông tin (SOC Lead),"[1] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).
+- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.
+
+---
+
+[2] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 9
+Document_ID: KB008
+Content: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.
+Example_Query: How quickly does IT respond to a critical incident?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 8
+Document_ID: KB007
+Content: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.
+Example_Query: How are ","Nếu sự cố mức P1 chưa được cô lập trong vòng **30 phút**, ca trực phải **leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead)**【1】.",,,,

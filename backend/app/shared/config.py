@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     # ----- Hybrid Search (Dense + Keyword BM25) -----
     hybrid_search_enabled: bool = False
     hybrid_rrf_k: int = 60
+    hybrid_sparse_backend: str = "legacy_match_text"
 
     # ----- History-aware context budget -----
     rag_context_window_tokens: int = 8192
@@ -73,6 +74,7 @@ class Settings(BaseSettings):
     rag_query_max_tokens: int = 512
     rag_output_reserve_tokens: int = 1024
     rag_token_chars_per_token: float = 3.0
+    query_rewrite_enabled: bool = True
     rag_rewrite_timeout_seconds: float = 15.0
     rag_rewrite_max_chars: int = 1000
 

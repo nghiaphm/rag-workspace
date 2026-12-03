@@ -1,13 +1,15 @@
 """Tests for Qdrant cutover retrieval and source mapping."""
 
+from unittest.mock import MagicMock
 import unittest
 from uuid import uuid4
 
 from langchain_core.embeddings import Embeddings
 
 from app.chat.pipeline import _to_source
-from app.rag.retriever import QdrantActiveVersionRetriever
+from app.rag.retriever import QdrantActiveVersionRetriever, get_retriever
 from app.rag.vector_index import VectorSearchResult
+from tests._test_env import override_settings
 
 
 class FakeEmbeddings(Embeddings):
@@ -97,6 +99,66 @@ class QdrantRetrieverTests(unittest.TestCase):
 
         self.assertEqual(len(documents), 1)
         self.assertEqual(documents[0].metadata["version_id"], eval_version)
+
+    def test_retrieval_mode_toggles_dense_sparse_and_hybrid_without_breaking_default(self):
+        mock_index = MagicMock()
+        mock_index.query.return_value = [self.result]
+        mock_index.query_hybrid.return_value = [self.result]
+        mock_embeddings = MagicMock()
+        mock_embeddings.embed_query.return_value = [0.25, 0.75]
+
+        # 1. sparse mode skips embed_query and passes query_vector=None
+        sparse_ret = get_retriever(
+            vector_index=mock_index,
+            active_version_ids=(self.active_version_id,),
+            retrieval_mode="sparse",
+            top_k=5,
+        )
+        sparse_docs = sparse_ret.invoke("active content")
+        self.assertEqual(len(sparse_docs), 1)
+        mock_index.query_hybrid.assert_called_once()
+        self.assertIsNone(mock_index.query_hybrid.call_args.kwargs["query_vector"])
+
+        # 2. hybrid mode overrides settings.hybrid_search_enabled=False
+        mock_index.reset_mock()
+        with override_settings(hybrid_search_enabled=False):
+            hybrid_ret = get_retriever(
+                vector_index=mock_index,
+                embeddings=mock_embeddings,
+                active_version_ids=(self.active_version_id,),
+                retrieval_mode="hybrid",
+                top_k=5,
+            )
+            hybrid_docs = hybrid_ret.invoke("active content")
+            self.assertEqual(len(hybrid_docs), 1)
+            mock_embeddings.embed_query.assert_called_once()
+            mock_index.query_hybrid.assert_called_once()
+            self.assertEqual(mock_index.query_hybrid.call_args.kwargs["query_vector"], [0.25, 0.75])
+
+        # 3. dense mode overrides settings.hybrid_search_enabled=True
+        mock_index.reset_mock()
+        mock_embeddings.reset_mock()
+        with override_settings(hybrid_search_enabled=True):
+            dense_ret = get_retriever(
+                vector_index=mock_index,
+                embeddings=mock_embeddings,
+                active_version_ids=(self.active_version_id,),
+                retrieval_mode="dense",
+                top_k=5,
+            )
+            dense_docs = dense_ret.invoke("active content")
+            self.assertEqual(len(dense_docs), 1)
+            mock_index.query.assert_called_once()
+            mock_index.query_hybrid.assert_not_called()
+
+        # 4. invalid mode rejected
+        with self.assertRaises(ValueError):
+            QdrantActiveVersionRetriever(
+                vector_index=mock_index,
+                embeddings=mock_embeddings,
+                active_version_ids=(self.active_version_id,),
+                retrieval_mode="invalid_mode",  # type: ignore[arg-type]
+            )
 
 
 if __name__ == "__main__":

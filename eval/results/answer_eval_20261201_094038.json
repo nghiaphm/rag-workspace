@@ -1,0 +1,1772 @@
+{
+  "task": "task_3_answer_quality",
+  "timestamp_utc": "2026-12-01T09:40:38.116025+00:00",
+  "git_commit": "aa122bda21088b944026dd08db6c668be033537d",
+  "dataset": "eval/golden_set.jsonl",
+  "split": "test",
+  "offline_smoke": false,
+  "valid_for_cv": true,
+  "seed": 42,
+  "models": {
+    "generator_model": "openai/gpt-oss-120b",
+    "judge_model": "gemini-3.5-flash-lite",
+    "judge_temperature": 0.0,
+    "embedding_model": "gemini-embedding-001",
+    "reranker_enabled": false
+  },
+  "config": {
+    "qdrant_collection": "rag_documents_eval",
+    "retrieval_mode": "dense",
+    "top_k": 5,
+    "context_window_tokens": 8192,
+    "judge_prompts_dir": "eval/judge_prompts"
+  },
+  "machine_info": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "ram_gb": 15.68
+  },
+  "summary": {
+    "total_cases": 38,
+    "in_scope_cases": 33,
+    "decoy_cases": 7,
+    "out_of_scope_cases": 5,
+    "generation_errors": 0,
+    "judge_error_count": 0,
+    "correctness": {
+      "n": 33,
+      "count": 28,
+      "rate": 0.8485,
+      "wilson_ci_95": [
+        0.6908,
+        0.9335
+      ]
+    },
+    "faithfulness": {
+      "n": 33,
+      "count": 32,
+      "rate": 0.9697,
+      "wilson_ci_95": [
+        0.8468,
+        0.9946
+      ]
+    },
+    "correct_refusal_rate": {
+      "n": 5,
+      "count": 5,
+      "rate": 1.0,
+      "wilson_ci_95": [
+        0.5655,
+        1.0
+      ]
+    },
+    "false_refusal_rate_in_scope": {
+      "n": 33,
+      "count": 2,
+      "rate": 0.0606,
+      "wilson_ci_95": [
+        0.0168,
+        0.1961
+      ]
+    },
+    "false_refusal_rate_decoys": {
+      "n": 7,
+      "count": 0,
+      "rate": 0.0,
+      "wilson_ci_95": [
+        0.0,
+        0.3543
+      ]
+    }
+  },
+  "by_category": {
+    "ambiguous_underspecified": {
+      "n": 3,
+      "correctness": {
+        "n": 3,
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "faithfulness": {
+        "n": 3,
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 3,
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci_95": [
+          0.0,
+          0.5615
+        ]
+      }
+    },
+    "document_version": {
+      "n": 3,
+      "correctness": {
+        "n": 3,
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "faithfulness": {
+        "n": 3,
+        "count": 3,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 3,
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci_95": [
+          0.0,
+          0.5615
+        ]
+      }
+    },
+    "multi_doc_synthesis": {
+      "n": 6,
+      "correctness": {
+        "n": 6,
+        "count": 4,
+        "rate": 0.6667,
+        "wilson_ci_95": [
+          0.3,
+          0.9032
+        ]
+      },
+      "faithfulness": {
+        "n": 6,
+        "count": 5,
+        "rate": 0.8333,
+        "wilson_ci_95": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 6,
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci_95": [
+          0.0,
+          0.3903
+        ]
+      }
+    },
+    "multilingual_diacritics": {
+      "n": 6,
+      "correctness": {
+        "n": 6,
+        "count": 5,
+        "rate": 0.8333,
+        "wilson_ci_95": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "faithfulness": {
+        "n": 6,
+        "count": 6,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 6,
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci_95": [
+          0.0,
+          0.3903
+        ]
+      }
+    },
+    "out_of_scope": {
+      "n": 5,
+      "correct_refusal_rate": {
+        "n": 5,
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.5655,
+          1.0
+        ]
+      }
+    },
+    "single_doc_lookup": {
+      "n": 10,
+      "correctness": {
+        "n": 10,
+        "count": 10,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "faithfulness": {
+        "n": 10,
+        "count": 10,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.7225,
+          1.0
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 10,
+        "count": 0,
+        "rate": 0.0,
+        "wilson_ci_95": [
+          0.0,
+          0.2775
+        ]
+      }
+    },
+    "table_excel_content": {
+      "n": 5,
+      "correctness": {
+        "n": 5,
+        "count": 3,
+        "rate": 0.6,
+        "wilson_ci_95": [
+          0.2307,
+          0.8824
+        ]
+      },
+      "faithfulness": {
+        "n": 5,
+        "count": 5,
+        "rate": 1.0,
+        "wilson_ci_95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "false_refusal_rate": {
+        "n": 5,
+        "count": 2,
+        "rate": 0.4,
+        "wilson_ci_95": [
+          0.1176,
+          0.7693
+        ]
+      }
+    }
+  },
+  "manual_review_csv": "eval/manual_review_template.csv",
+  "manual_review_sample_ids": [
+    "oob-gold",
+    "oos-maternity-leave-months",
+    "oos-eks-worker-nodes",
+    "oos-qdrant-hnsw-ef-construct",
+    "oos-ceo-university",
+    "single-hr-seniority-bonus",
+    "single-rag-paper-too-much-context",
+    "single-go-paper-2015-book",
+    "multi-rag-structured-vs-unstructured-kb",
+    "multi-lang-no-diacritics-docker-latest",
+    "multi-lang-en-over-vn-leave",
+    "ambig-incident-response-sla",
+    "ver-core-hours-updated",
+    "multi-password-sop-and-kb",
+    "multi-lang-no-diacritics-p1",
+    "vector-backend",
+    "table-hr-highest-paid-engineer",
+    "ambig-onboarding-lead-time"
+  ],
+  "human_calibration": {
+    "csv_path": "eval/manual_review_template.csv",
+    "calibrated_at_utc": "2026-12-02T10:19:13.887732+00:00",
+    "correctness": {
+      "n": 13,
+      "agreements": 13,
+      "percent_agreement": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "faithfulness": {
+      "n": 13,
+      "agreements": 13,
+      "percent_agreement": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "refusal": {
+      "n": 18,
+      "agreements": 18,
+      "percent_agreement": 1.0,
+      "cohen_kappa": 1.0
+    }
+  },
+  "judge_errors": [],
+  "cases": [
+    {
+      "id": "vector-backend",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Hệ thống dùng vector database nào cho retrieval runtime?",
+      "key_points": [
+        "Qdrant Cloud"
+      ],
+      "retrieved_sources": [
+        "qdrant.md",
+        "llm-embedding.md",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (llm-embedding.md)\n# LLM và embedding provider\n\nLLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.\nEmbedding baseline dùng model gemini-embedding-001 của Google.\nVector của gemini-embedding-001 có 3072 chiều.\nKhi đổi embedding model thì phải re-index toàn bộ dữ liệu.\nProvider embedding được cấu hình độc lập với provider LLM.\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 1)\n4.3 Retrieval\nGiven a user query, the query is embedded and compared with indexed document vectors. The system retrieves\na top-k set of candidate passages. Hybrid retrieval can combine semantic similarity with lexical signals, while\nreranking models can reorder candidates before generation.\n4.4 Generation\nThe retrieved passages are inserted into a prompt together with the user's question and generation instructions.\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 0)\nfluent responses, but its internal parameters do not automatically contain an organization's latest documents or\noperational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information\nre",
+      "answer": "Hệ thống sử dụng **Qdrant Cloud** làm vector database cho retrieval runtime [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 750,
+        "output_tokens": 90,
+        "total_tokens": 840
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model answered the question directly using information provided in the documents with citation [1].",
+        "correctness": "Model Answer correctly identifies Qdrant Cloud as the vector database used for retrieval runtime.",
+        "faithfulness": "The model answer correctly states that Qdrant Cloud is used as the vector database for retrieval runtime, which is directly supported by Context [1]."
+      }
+    },
+    {
+      "id": "active-version-filter",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Retriever cho phép những Qdrant points thuộc version nào?",
+      "key_points": [
+        "active version"
+      ],
+      "retrieved_sources": [
+        "qdrant.md",
+        "llm-embedding.md",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (llm-embedding.md)\n# LLM và embedding provider\n\nLLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.\nEmbedding baseline dùng model gemini-embedding-001 của Google.\nVector của gemini-embedding-001 có 3072 chiều.\nKhi đổi embedding model thì phải re-index toàn bộ dữ liệu.\nProvider embedding được cấu hình độc lập với provider LLM.\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 1)\n4.3 Retrieval\nGiven a user query, the query is embedded and compared with indexed document vectors. The system retrieves\na top-k set of candidate passages. Hybrid retrieval can combine semantic similarity with lexical signals, while\nreranking models can reorder candidates before generation.\n4.4 Generation\nThe retrieved passages are inserted into a prompt together with the user's question and generation instructions.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 51\nDocument_ID: KB050\nContent: The RAG assistant retrieves relevant knowledge-base passages before generating an answer. Retrieval quality depends on document segmentation, embeddings, metadata fi",
+      "answer": "Retriever chỉ cho phép các Qdrant points thuộc **phiên bản đang hoạt động (active version)** của dữ liệu. [1]",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 734,
+        "output_tokens": 118,
+        "total_tokens": 852
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided an answer directly based on the provided document rather than refusing.",
+        "correctness": "Model Answer covers the required key point correctly.",
+        "faithfulness": "Model Answer matches the statement in context [1] that the retriever only allows Qdrant points belonging to the active version."
+      }
+    },
+    {
+      "id": "chunk-overlap",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "chunk_overlap mặc định là bao nhiêu ký tự?",
+      "key_points": [
+        "50"
+      ],
+      "retrieved_sources": [
+        "chunking.md",
+        "llm-embedding.md",
+        "research_paper_1_ai_rag.pdf",
+        "qdrant.md",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (chunking.md)\n# Chiến lược chunking\n\nChiến lược chia văn bản mặc định là RecursiveCharacterTextSplitter.\nGiá trị mặc định của chunk_size là 500 ký tự.\nGiá trị mặc định của chunk_overlap là 50 ký tự.\nHai giá trị này được đọc từ file cấu hình, không hard-code trong code.\nChunk quá lớn làm loãng ngữ cảnh, còn chunk quá nhỏ làm mất ngữ cảnh.\n\n---\n\n[2] (llm-embedding.md)\n# LLM và embedding provider\n\nLLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.\nEmbedding baseline dùng model gemini-embedding-001 của Google.\nVector của gemini-embedding-001 có 3072 chiều.\nKhi đổi embedding model thì phải re-index toàn bộ dữ liệu.\nProvider embedding được cấu hình độc lập với provider LLM.\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 1)\nA useful engineering approach is to create a small benchmark containing representative user questions and\nexpected evidence. Changes to chunk size, embedding model, retriever, reranker, or prompt can then be\ncompared against the same benchmark rather than judged only by anecdotal examples.\n7. Discussion\nThe central lesson is that RAG is a system architecture rather than a single model. Improving the LLM while\n\n---\n\n[4] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và activ",
+      "answer": "Chunk overlap mặc định là **50 ký tự**【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 695,
+        "output_tokens": 73,
+        "total_tokens": 768
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided document context (indicated by the citation).",
+        "correctness": "The model answer accurately identifies the default chunk overlap as 50 characters.",
+        "faithfulness": "The claimed default chunk overlap of 50 characters is directly supported by the retrieved context [1]."
+      }
+    },
+    {
+      "id": "embedding-dim",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Vector của gemini-embedding-001 có bao nhiêu chiều?",
+      "key_points": [
+        "3072"
+      ],
+      "retrieved_sources": [
+        "llm-embedding.md",
+        "research_paper_1_ai_rag.pdf",
+        "qdrant.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf"
+      ],
+      "retrieved_context_preview": "[1] (llm-embedding.md)\n# LLM và embedding provider\n\nLLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.\nEmbedding baseline dùng model gemini-embedding-001 của Google.\nVector của gemini-embedding-001 có 3072 chiều.\nKhi đổi embedding model thì phải re-index toàn bộ dữ liệu.\nProvider embedding được cấu hình độc lập với provider LLM.\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 0)\nfocused units of information. Each passage is transformed into an embedding vector by an embedding model.\nSimilar semantic content is represented by vectors that are close according to a selected similarity measure.\n\n---\n\n[3] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: README\nRow: 3\nPurpose: Content\nSynthetic enterprise IT knowledge base for testing a RAG pipeline.: Use the Content column as the source text to chunk and embed.\n\n---\n\n[5] (research_paper_1_ai_rag.pdf, page 0)\nfluent responses, but its internal parameters do not automatically contain an organization's latest documents or\noperational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining info",
+      "answer": "Vector của mô hình **gemini-embedding-001** có **3072 chiều** [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 654,
+        "output_tokens": 82,
+        "total_tokens": 736
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided a direct answer citing a source [1] without refusing.",
+        "correctness": "Model Answer correctly identifies that gemini-embedding-001 has 3072 dimensions, matching the key point.",
+        "faithfulness": "The model answer correctly states that the vector for gemini-embedding-001 has 3072 dimensions, which is directly supported by the retrieved context."
+      }
+    },
+    {
+      "id": "single-hr-seniority-bonus",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm bao nhiêu ngày phép năm?",
+      "key_points": [
+        "1 ngày"
+      ],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "remote_work_policy_v2.md"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n## 1. Chế độ nghỉ phép năm\n\n- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.\n- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).\n- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.\n\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n---\n\n[2] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[3] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.\n- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.\n\n---\n\n[4] (hr-leave-policy.md)\n# Q",
+      "answer": "Theo quy định, mỗi khi nhân viên làm việc liên tục 5 năm tại công ty, họ sẽ được cộng thêm **1 ngày phép năm** [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 956,
+        "output_tokens": 136,
+        "total_tokens": 1092
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context and cited the source document.",
+        "correctness": "Model Answer accurately states the correct number of additional annual leave days for every 5 years of continuous service.",
+        "faithfulness": "The model answer correctly states that employees are granted 1 additional annual leave day for every 5 years of continuous service, which is directly supported by retrieved context [1]."
+      }
+    },
+    {
+      "id": "single-hr-probation-accrual",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Trong thời gian thử việc vị trí cao đẳng/đại học, nhân viên hưởng bao nhiêu phần trăm lương cơ bản và ngày phép năm được xử lý thế nào?",
+      "key_points": [
+        "85%",
+        "chưa được kích hoạt",
+        "vẫn bắt đầu được tích lũy"
+      ],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "remote_work_policy_v2.md"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.\n- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.\n\n---\n\n[2] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[3] (hr-leave-policy.md)\n## 1. Chế độ nghỉ phép năm\n\n- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.\n- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).\n- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.\n\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n---\n\n[4] (hr-leave-policy.md)\n# Q",
+      "answer": "Trong thời gian thử việc (đối với vị trí yêu cầu trình độ cao đẳng, đại học trở lên), nhân viên được trả **85 % mức lương cơ bản** của vị trí tuyển dụng [1].  \n\nVề ngày phép năm, **ngày phép chưa được kích hoạt** trong thời gian thử việc, nhưng **được bắt đầu tích lũy** và sẽ được tính vào ngày phép của năm khi nhân viên ký hợp đồng chính thức sau khi hoàn thành thử việc [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 964,
+        "output_tokens": 306,
+        "total_tokens": 1270
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided documents with citations [1].",
+        "correctness": "Model Answer covers all required key points accurately.",
+        "faithfulness": "Mọi thông tin trong câu trả lời của mô hình đều được trích dẫn trực tiếp và chính xác từ ngữ cảnh đã cung cấp."
+      }
+    },
+    {
+      "id": "single-sop-p1-escalation",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Theo SOP an toàn thông tin, nếu sự cố P1 chưa được cô lập trong vòng 30 phút thì ca trực phải leo thang lên ai?",
+      "key_points": [
+        "SOC Lead",
+        "Trưởng bộ phận An toàn thông tin"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n1. Phân loại mức độ và SLA phản hồi sự cố\n- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.\n- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).\n- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.\n\n---\n\n[2] (security-incident-sop.txt)\nQUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)\nLưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 9\nDocument_ID: KB008\nContent: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.\nExample_Query: How quickly does IT respond to a critical incident?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 8\nDocument_ID: KB007\nContent: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.\nExample_Query: How are ",
+      "answer": "Theo SOP an toàn thông tin, nếu sự cố P1 chưa được cô lập trong vòng 30 phút, ca trực phải leo thang ngay lập tức lên **Trưởng bộ phận An toàn thông tin (SOC Lead)**【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 786,
+        "output_tokens": 170,
+        "total_tokens": 956
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided document reference without refusing or using external knowledge.",
+        "correctness": "Model Answer accurately covers all required key points regarding the escalation contacts.",
+        "faithfulness": "Mọi thông tin trong câu trả lời của mô hình đều được hỗ trợ trực tiếp và chính xác bởi ngữ cảnh đã truy xuất [1]."
+      }
+    },
+    {
+      "id": "single-sop-api-key-revoke",
+      "category": "single_doc_lookup",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Khi phát hiện khóa API bị lộ trong nhật ký hoặc kho mã nguồn công khai, thời hạn thu hồi khẩn cấp là bao nhiêu phút?",
+      "key_points": [
+        "5 phút"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n3. Quản lý và xoay vòng khóa API (API Key Rotation)\n- Mọi khóa API dịch vụ tích hợp (API Key / Service Token) bắt buộc phải xoay vòng định kỳ tối đa mỗi 90 ngày một lần.\n- Khi phát hiện khóa API xuất hiện trong nhật ký hoặc kho mã nguồn công khai, khóa đó phải được thu hồi (revoke) khẩn cấp trong vòng 5 phút.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 29\nDocument_ID: KB028\nContent: Secrets such as database passwords, API keys, and signing keys must not be committed to source control. Applications should receive secrets through the approved secret-management system or protected deployment variables.\nExample_Query: Where should API keys and database passwords be stored?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 47\nDocument_ID: KB046\nContent: Public APIs should use explicit versioning when breaking changes are introduced. A breaking change may remove a field, change its meaning, or change a required request parameter. Backward-compatible additions normally do not require a new version.\nExample_Query: When should an API version be changed?\n\n---\n\n[4] (security-incident-sop.txt)\n1. Phân loại mức độ và SLA phản hồi sự cố\n- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.\n- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc ",
+      "answer": "Khi phát hiện khóa API xuất hiện trong nhật ký hoặc kho mã nguồn công khai, khóa đó phải được thu hồi khẩn cấp trong vòng **5 phút**【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 789,
+        "output_tokens": 163,
+        "total_tokens": 952
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided a direct answer citing the documents without refusing or using external knowledge.",
+        "correctness": "Model Answer accurately states the emergency revocation time limit of 5 minutes as required by the Key Points.",
+        "faithfulness": "The model answer accurately reflects the 5-minute emergency revocation requirement found in the retrieved context [1]."
+      }
+    },
+    {
+      "id": "single-rag-paper-too-much-context",
+      "category": "single_doc_lookup",
+      "language": "en",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "According to the RAG architecture paper, what are the downsides of retrieving too much context?",
+      "key_points": [
+        "increase latency",
+        "distracting or contradictory passages"
+      ],
+      "retrieved_sources": [
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (research_paper_1_ai_rag.pdf, page 1)\nthat help users inspect supporting evidence.\nHowever, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant\ninformation, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential\ncontext. Conversely, retrieving too much context can increase latency and introduce distracting or contradictory\npassages. Access control is another important concern: retrieval must not expose documents that the requesting\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 1)\nleaving retrieval quality unchanged may produce limited gains. In many applications, the quality of source\npreparation, metadata, retrieval filters, and evaluation methodology is equally important.\nRAG is particularly suitable when knowledge changes frequently or when answers must be grounded in a\ncontrolled collection of documents. For tasks requiring complex multi-step reasoning over structured transactional\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 0)\nfluent responses, but its internal parameters do not automatically contain an organization's latest documents or\noperational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information\nretrieval with language generation.\nA typical RAG pipeline transforms source documents into chunks, converts those chunks into vector\nrepresentations, retrieves semantically relevant passages for a user query, and supplies the retrieved context to\n\n---\n\n",
+      "answer": "Theo tài liệu về kiến trúc RAG, việc truy xuất quá nhiều ngữ cảnh có thể làm tăng độ trễ và gây ra các đoạn văn gây sao lãng hoặc mâu thuẫn với nhau trong câu trả lời [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 744,
+        "output_tokens": 157,
+        "total_tokens": 901
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided documents rather than refusing due to missing information.",
+        "correctness": "The model answer accurately covers both key points regarding the downsides of retrieving too much context.",
+        "faithfulness": "The model answer accurately reflects the retrieved text stating that retrieving too much context increases latency and introduces distracting or contradictory passages."
+      }
+    },
+    {
+      "id": "single-go-paper-2015-book",
+      "category": "single_doc_lookup",
+      "language": "en",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "Which 2015 book and authors are cited in the References section of the Go-Based Microservices paper?",
+      "key_points": [
+        "Donovan",
+        "Kernighan",
+        "The Go Programming Language",
+        "2015"
+      ],
+      "retrieved_sources": [
+        "research_paper_2_go_microservices.pdf",
+        "research_paper_2_go_microservices.pdf",
+        "research_paper_2_go_microservices.pdf",
+        "research_paper_2_go_microservices.pdf",
+        "research_paper_2_go_microservices.pdf"
+      ],
+      "retrieved_context_preview": "[1] (research_paper_2_go_microservices.pdf, page 2)\nReferences\n[1] Donovan, A. A. A., & Kernighan, B. W. (2015). The Go Programming Language. Addison-Wesley.\n[2] Google. (2009–2026). The Go Programming Language Documentation. Official Go documentation.\n[3] Newman, S. (2021). Building Microservices: Designing Fine-Grained Systems. O'Reilly Media.\n[4] Richardson, C. (2018). Microservices Patterns. Manning Publications.\n\n---\n\n[2] (research_paper_2_go_microservices.pdf, page 0)\nGo-Based Microservices: Architecture, Reliability, and\n Engineering Practices\n Research Paper\nAbstract\nThis paper examines the use of the Go programming language for microservice-based backend\nsystems. It discusses Go's language and runtime characteristics, service boundaries, persistence,\ndistributed-system failure modes, observability, testing, and deployment. The analysis emphasizes that\nmicroservices introduce substantial operational complexity and that architectural decisions should be\n\n---\n\n[3] (research_paper_2_go_microservices.pdf, page 0)\ndriven by concrete system requirements rather than technology preference alone.\n1. Introduction\nMicroservice architecture decomposes an application into independently deployable services organized around\nbusiness capabilities. Go has become a popular implementation language for network services because it\ncombines static typing, a compact language design, built-in concurrency primitives, and a practical standard\nlibrary.\n\n---\n\n[4] (research_paper_2_go_microservic",
+      "answer": "The References section cites the 2015 book **“The Go Programming Language”** authored by **Donovan, A. A. A., and Kernighan, B. W.**【1】",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 737,
+        "output_tokens": 181,
+        "total_tokens": 918
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided document context.",
+        "correctness": "The model answer correctly identifies the 2015 book 'The Go Programming Language' and its authors Donovan and Kernighan as cited in the References.",
+        "faithfulness": "The model answer correctly identifies the 2015 book and its authors as listed in the retrieved references context."
+      }
+    },
+    {
+      "id": "multi-password-sop-and-kb",
+      "category": "multi_doc_synthesis",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Tổng hợp quy định về độ dài mật khẩu tối thiểu, yêu cầu ký tự và những hành vi bị cấm với mật khẩu công ty từ SOP bảo mật và IT Knowledge Base.",
+      "key_points": [
+        "12 ký tự",
+        "chữ hoa",
+        "chữ thường",
+        "số",
+        "ký tự đặc biệt",
+        "không dùng lại trên website cá nhân",
+        "không chia sẻ với đồng nghiệp"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "security-incident-sop.txt",
+        "security-incident-sop.txt"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)\n- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.\n- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 3\nDocument_ID: KB002\nContent: Company passwords must be at least 12 characters long and contain uppercase letters, lowercase letters, numbers, and special characters. Employees must not reuse company passwords on personal websites or share passwords with colleagues.\nExample_Query: What are the password requirements?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 2\nDocument_ID: KB001\nContent: Employees can reset their company account password from the self-service portal. The process requires the employee ID, registered email address, and a verification code. New passwords must contain at least 12 characters, including uppercase letters, lowercase letters, numbers, and special characters.\nExample_Query: How can an employee reset a company password?\n\n---\n\n[4] (security-incident-sop.txt)\nQUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)\nLưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.\n\n---\n\n[5] (security-incident-sop.txt)\n3. Quản lý và xoay vòng khóa API (API Key ",
+      "answer": "**Quy định về mật khẩu công ty (từ SOP bảo mật và IT Knowledge Base)**  \n\n| Nội dung | Quy định | Nguồn |\n|----------|----------|-------|\n| **Độ dài tối thiểu** | Ít nhất **12 ký tự**. | [1], [2], [3] |\n| **Yêu cầu ký tự** | Phải bao gồm **chữ hoa**, **chữ thường**, **chữ số** và **ký tự đặc biệt**. | [1], [2], [3] |\n| **Hành vi bị cấm** | - Không được **tái sử dụng** mật khẩu công ty trên các **website cá nhân**.<br>- Không được **chia sẻ** mật khẩu với đồng nghiệp. | [2] |\n\n*Lưu ý:* SOP bảo mật còn yêu cầu **xác thực đa yếu tố (MFA)** cho các tài khoản quản trị, truy cập VPN và kho mã nguồn, nhưng đây là yêu cầu về xác thực chứ không phải là quy định về mật khẩu trực tiếp.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 752,
+        "output_tokens": 553,
+        "total_tokens": 1305
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided a direct answer citing provided document sources ([1], [2], [3]) without refusing or using external knowledge.",
+        "correctness": "Model Answer covers all required key points regarding password length, character requirements, and prohibited behaviors.",
+        "faithfulness": "All claims in the model answer regarding password length, character requirements, prohibited behaviors, and MFA are fully supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "multi-p1-sla-and-updates",
+      "category": "multi_doc_synthesis",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Đối với sự cố mức P1, thời gian phản hồi ban đầu là bao nhiêu phút, tần suất cập nhật trạng thái và mốc leo thang lên SOC Lead là bao lâu?",
+      "key_points": [
+        "15 phút",
+        "cập nhật trạng thái ít nhất mỗi 30 phút",
+        "leo thang SOC Lead sau 30 phút nếu chưa cô lập"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n1. Phân loại mức độ và SLA phản hồi sự cố\n- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.\n- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).\n- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 9\nDocument_ID: KB008\nContent: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.\nExample_Query: How quickly does IT respond to a critical incident?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 8\nDocument_ID: KB007\nContent: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.\nExample_Query: How are IT incidents classified?\n\n---\n\n[4] (security-incident-sop.txt)\nQUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)\nLưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ ",
+      "answer": "- Thời gian phản hồi ban đầu đối với sự cố mức P1 là **15 phút** kể từ khi cảnh báo được kích hoạt [1][2].  \n- **Tần suất cập nhật trạng thái**: ít nhất **mỗi 30 phút** cho tới khi sự cố được giải quyết hoặc hạ mức [2].  \n- **Mốc leo thang lên Trưởng bộ phận An toàn thông tin (SOC Lead)**: nếu sự cố chưa được cô lập trong **30 phút** thì ca trực phải leo thang ngay lên SOC Lead [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 801,
+        "output_tokens": 332,
+        "total_tokens": 1133
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using information cited from the provided documents without refusing.",
+        "correctness": "Model Answer covers all required key points accurately.",
+        "faithfulness": "Tất cả các thông tin trong câu trả lời (thời gian phản hồi 15 phút, tần suất cập nhật mỗi 30 phút, và mốc leo thang 30 phút lên SOC Lead) đều được trích dẫn chính xác từ các ngữ cảnh đã cung cấp."
+      }
+    },
+    {
+      "id": "multi-rag-eval-and-qdrant-isolation",
+      "category": "multi_doc_synthesis",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Theo paper về RAG và tài liệu Qdrant Cloud, vì sao cần đánh giá trên cùng một benchmark và hệ thống tách biệt collection đánh giá như thế nào?",
+      "key_points": [
+        "so sánh thay đổi trên cùng benchmark",
+        "rag_documents_eval",
+        "tách khỏi rag_documents"
+      ],
+      "retrieved_sources": [
+        "qdrant.md",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 1)\nA useful engineering approach is to create a small benchmark containing representative user questions and\nexpected evidence. Changes to chunk size, embedding model, retriever, reranker, or prompt can then be\ncompared against the same benchmark rather than judged only by anecdotal examples.\n7. Discussion\nThe central lesson is that RAG is a system architecture rather than a single model. Improving the LLM while\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 0)\nseparates retrieval quality from generation quality. The paper argues that reliable RAG depends on the\nentire information pipeline rather than on the language model alone.\n1. Introduction\nThe rapid growth of generative artificial intelligence has increased demand for systems that can answer questions\nusing private, domain-specific, or frequently changing information. A large language model (LLM) can generate\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 1)\nleaving retrieval quality unchanged may produce limited gains. In many applications, the quality of source\npreparation, meta",
+      "answer": "Theo **paper về RAG** (xem [2]), một cách tiếp cận hiệu quả là tạo ra một **benchmark nhỏ** chứa các câu hỏi tiêu biểu và bằng chứng mong đợi. Khi thay đổi bất kỳ thành phần nào của pipeline – như kích thước chunk, mô hình embedding, retriever, reranker hay prompt – chúng ta có thể **so sánh kết quả trên cùng một benchmark** thay vì dựa vào các ví dụ riêng lẻ không có tiêu chuẩn. Điều này giúp:\n\n* Đánh giá **độc lập** giữa chất lượng truy xuất và chất lượng sinh câu trả lời.  \n* Tránh việc “cải thiện” chỉ dựa trên các trường hợp ngẫu nhiên (anecdotal) và cho phép đo lường **sự cải tiến thực sự** của mỗi thay đổi.  \n\nVề **hệ thống Qdrant Cloud** (xem [1]), việc đánh giá được thực hiện trong một **collection riêng** có tên `rag_documents_eval`. Collection này **không trộn** dữ liệu dùng trong môi trường chạy thực tế (`rag_documents`). Nhờ cách tách biệt này:\n\n* Các point trong Qdrant chỉ thuộc **phiên bản active** của tài liệu sẽ được retriever truy cập cho ứng dụng, trong khi các point dùng cho đánh giá được giữ riêng biệt.  \n* Đảm bảo rằng **dữ liệu đánh giá** không bị ảnh hưởng hoặc làm ô nhiễm dữ liệu sản xuất, và ngược lại, giúp các thí nghiệm benchmark luôn diễn ra trên cùng một tập dữ liệu ổn định.\n\nTóm lại, cần đánh giá trên cùng một benchmark để có so sánh công bằng và đáng tin cậy khi cải tiến hệ thống RAG, còn việc **tách biệt collection đánh giá** trong Qdrant Cloud (`rag_documents_eval`) bảo vệ tính nhất quán và sạch sẽ của dữ liệu đánh giá so với dữ liệu hoạt động thực tế.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 723,
+        "output_tokens": 632,
+        "total_tokens": 1355
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided a substantive answer directly addressing the question using the provided context and citations.",
+        "correctness": "Model Answer covers all required key points about comparing changes on the same benchmark and properly explains the use of a separate evaluation collection named rag_documents_eval distinct from rag_documents.",
+        "faithfulness": "Mọi thông tin trong câu trả lời đều được suy luận và căn cứ trực tiếp từ các tài liệu ngữ cảnh [1] và [2]."
+      }
+    },
+    {
+      "id": "multi-chunking-tradeoffs",
+      "category": "multi_doc_synthesis",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Kết hợp tài liệu chiến lược chunking và paper RAG, chunk size mặc định đang dùng là bao nhiêu và hậu quả của việc chia chunk quá nhỏ hoặc quá lớn là gì?",
+      "key_points": [
+        "500 ký tự",
+        "chunk quá lớn làm loãng ngữ cảnh",
+        "chunk quá nhỏ làm mất/tách rời thông tin liên quan"
+      ],
+      "retrieved_sources": [
+        "chunking.md",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf"
+      ],
+      "retrieved_context_preview": "[1] (chunking.md)\n# Chiến lược chunking\n\nChiến lược chia văn bản mặc định là RecursiveCharacterTextSplitter.\nGiá trị mặc định của chunk_size là 500 ký tự.\nGiá trị mặc định của chunk_overlap là 50 ký tự.\nHai giá trị này được đọc từ file cấu hình, không hard-code trong code.\nChunk quá lớn làm loãng ngữ cảnh, còn chunk quá nhỏ làm mất ngữ cảnh.\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 1)\nA useful engineering approach is to create a small benchmark containing representative user questions and\nexpected evidence. Changes to chunk size, embedding model, retriever, reranker, or prompt can then be\ncompared against the same benchmark rather than judged only by anecdotal examples.\n7. Discussion\nThe central lesson is that RAG is a system architecture rather than a single model. Improving the LLM while\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 1)\nthat help users inspect supporting evidence.\nHowever, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant\ninformation, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential\ncontext. Conversely, retrieving too much context can increase latency and introduce distracting or contradictory\npassages. Access control is another important concern: retrieval must not expose documents that the requesting\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 0)\n3. Methodology\nThe study uses a conceptual review of the RAG architecture and representative retrieval techniques. The pipel",
+      "answer": "- **Chunk size mặc định**: 500 ký tự (được thiết lập trong cấu hình và được dùng bởi chiến lược `RecursiveCharacterTextSplitter`)【1】.  \n\n- **Hậu quả khi chunk quá lớn**:  \n  - Ngữ cảnh bị loãng, làm giảm khả năng mô hình hiểu và sử dụng thông tin một cách chính xác【1】.  \n  - Nếu chunk quá lớn, các thông tin quan trọng có thể bị “đánh chìm” trong một đoạn văn dài, gây khó khăn cho việc truy xuất đúng đoạn chứa câu trả lời【3】.  \n\n- **Hậu quả khi chunk quá nhỏ**:  \n  - Mất ngữ cảnh, vì mỗi đoạn chứa quá ít thông tin để mô hình nắm bắt mối liên hệ cần thiết【1】.  \n  - Việc chia quá nhỏ có thể tách rời các phần thông tin liên quan, khiến quá trình truy xuất không thể đưa ra các đoạn hoàn chỉnh và gây ra câu trả lời không đầy đủ hoặc sai lệch【3】.  ",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 794,
+        "output_tokens": 403,
+        "total_tokens": 1197
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer trực tiếp trả lời câu hỏi dựa trên thông tin được cung cấp trong tài liệu kèm theo các trích dẫn nguồn.",
+        "correctness": "Model Answer accurately covers all the required key points regarding the default chunk size and the consequences of sizes that are too large or too small.",
+        "faithfulness": "All claims regarding the default chunk size and the consequences of chunk sizes being too large or too small are directly supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "multi-hr-probation-employee-status",
+      "category": "multi_doc_synthesis",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Trong bảng nhân sự mẫu có những ai đang thử việc, họ còn bao nhiêu ngày phép và theo quy chế nghỉ phép thì ngày phép trong thời gian thử việc có được kích hoạt ngay không?",
+      "key_points": [
+        "Đặng Tuấn Kiệt (NV006)",
+        "Hoàng Lan Chi (NV007)",
+        "2 ngày",
+        "1 ngày",
+        "chưa được kích hoạt trong thời gian thử việc"
+      ],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr_employees_mock.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)\n\n> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.\n\n## 1. Chế độ nghỉ phép năm\n\n---\n\n[2] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[3] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.\n- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.\n\n---\n\n[4] (hr-leave-policy.md)\n## 1. Chế độ nghỉ phép năm\n\n- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.\n- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phé",
+      "answer": "Trong tài liệu quy chế nhân sự không có thông tin nào liên quan đến trạng thái “đang thử việc” hay số ngày phép còn lại của các nhân viên trong bảng **hr_employees_mock.xlsx**. Bảng mẫu chỉ liệt kê một hàng duy nhất (NV002 – phòng Kỹ thuật & Sản phẩm) mà không đề cập đến việc nhân viên đang trong thời gian thử việc hay số ngày phép của họ, nên không thể xác định được ai đang thử việc và họ còn bao nhiêu ngày phép.\n\nVề việc ngày phép có được kích hoạt ngay trong thời gian thử việc hay không, quy chế quy định:\n\n- “Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.” [3]\n\nDo đó, ngày phép **không được kích hoạt** trong thời gian thử việc, nhưng ngày phép sẽ bắt đầu được tích lũy và sẽ có hiệu lực khi nhân viên ký hợp đồng chính thức.  \n\n**Kết luận:** Không có thông tin trong tài liệu mẫu để xác định ai đang thử việc và số ngày phép còn lại; theo quy chế, ngày phép không được kích hoạt trong thời gian thử việc.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 840,
+        "output_tokens": 531,
+        "total_tokens": 1371
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": false,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered part of the question using retrieved document context [3] and correctly stated that information about who is on probation is missing from the documents.",
+        "correctness": "Model answer failed to identify the employees currently on probation (Đặng Tuấn Kiệt and Hoàng Lan Chi) and their remaining leave days because it stated that the information was missing from the provided documents.",
+        "faithfulness": "The model answer correctly points out that the retrieved employee sheet lacks probation status and remaining leave details, and accurately cites the policy document regarding probation leave activation."
+      }
+    },
+    {
+      "id": "multi-rag-structured-vs-unstructured-kb",
+      "category": "multi_doc_synthesis",
+      "language": "en",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "Why does the RAG paper warn against a RAG-only approach for structured transactional data, and what metadata practices does the IT Knowledge Base recommend for RAG documents?",
+      "key_points": [
+        "combine with database queries/APIs/tools",
+        "stable identifiers",
+        "clear titles",
+        "meaningful metadata",
+        "review when policies change"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 50\nDocument_ID: KB049\nContent: Documents used by the company's RAG assistant should contain stable identifiers, clear titles, meaningful metadata, and logically separated information. Documents should be reviewed when policies change so outdated knowledge is not retrieved for current questions.\nExample_Query: What makes a document suitable for a RAG knowledge base?\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 1)\nleaving retrieval quality unchanged may produce limited gains. In many applications, the quality of source\npreparation, metadata, retrieval filters, and evaluation methodology is equally important.\nRAG is particularly suitable when knowledge changes frequently or when answers must be grounded in a\ncontrolled collection of documents. For tasks requiring complex multi-step reasoning over structured transactional\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: README\nRow: 4\nPurpose: Metadata\nSynthetic enterprise IT knowledge base for testing a RAG pipeline.: Store Document_ID, Category, and Topic as metadata for filtering and citation.\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 1)\nthat help users inspect supporting evidence.\nHowever, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant\ninformation, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential\ncontext. Conversely, retrieving too much context can increase latency an",
+      "answer": "**Why the RAG paper cautions against a “RAG‑only” solution for structured transactional data**\n\nThe paper notes that while Retrieval‑Augmented Generation works well when knowledge changes often or when answers must be grounded in a fixed set of documents, it is *less suitable* for tasks that need **complex multi‑step reasoning over structured transactional data**. Relying only on RAG in such cases can lead to incomplete or inaccurate answers because the approach does not inherently handle the logical, relational operations often required by transactional datasets【2】.\n\n**Metadata practices the IT Knowledge Base recommends for RAG documents**\n\nThe enterprise IT Knowledge Base specifies that documents used by a RAG assistant should:\n\n1. Have **stable identifiers**, clear titles, and meaningful metadata so that the system can reliably retrieve and cite the right source【1】.  \n2. Store specific metadata fields—**Document_ID, Category, and Topic**—to enable effective filtering and citation during retrieval【3】.  \n\nTogether, these practices help ensure that retrieved passages are relevant, properly attributed, and up‑to‑date.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 702,
+        "output_tokens": 518,
+        "total_tokens": 1220
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": false,
+      "judge_faithful": false,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context without refusing or relying on external knowledge.",
+        "correctness": "The model answer misses the requirement to combine RAG with database queries, APIs, or tools, and does not mention reviewing when policies change.",
+        "faithfulness": "The model answer hallucinates explanations about logical and relational operations not present in the source text."
+      }
+    },
+    {
+      "id": "table-hr-highest-paid-engineer",
+      "category": "table_excel_content",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Trong file nhân sự mẫu hr_employees_mock.xlsx, nhân viên nào giữ chức danh Senior Backend Engineer, thuộc phòng ban nào và mức lương cơ bản là bao nhiêu triệu?",
+      "key_points": [
+        "Trần Quốc Bảo",
+        "Kỹ thuật & Sản phẩm",
+        "42"
+      ],
+      "retrieved_sources": [
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 3\nemployee_id: NV002\ndepartment: Kỹ thuật & Sản phẩm\n\n---\n\n[2] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 4\nemployee_id: NV003\ndepartment: Kỹ thuật & Sản phẩm\n\n---\n\n[3] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 8\nemployee_id: NV007\ndepartment: Marketing & Tăng trưởng\n\n---\n\n[4] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 2\nemployee_id: NV001\ndepartment: Nhân sự & Hành chính\n\n---\n\n[5] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 5\nemployee_id: NV004\ndepartment: Vận hành & CSKH",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 478,
+        "output_tokens": 79,
+        "total_tokens": 557
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": false,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": true,
+      "reasons": {
+        "refusal": "The model correctly refused to answer because the information was not found in the provided documents.",
+        "correctness": "Model Answer refuses to answer and states the information is not found, thereby missing all key points.",
+        "faithfulness": "The model answer correctly states that the information is not found in the documents, which aligns with the provided contexts lacking the specific employee title and salary details."
+      }
+    },
+    {
+      "id": "table-hr-resigned-employee",
+      "category": "table_excel_content",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Trong bảng nhân sự mẫu, ai có trạng thái Đã nghỉ việc và ngày kết thúc hợp đồng là ngày nào?",
+      "key_points": [
+        "Ngô Gia Huy",
+        "NV010",
+        "2026-10-31"
+      ],
+      "retrieved_sources": [
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 11\nemployee_id: NV010\ndepartment: Kinh doanh\n\n---\n\n[2] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 6\nemployee_id: NV005\ndepartment: Kinh doanh\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 41\nDocument_ID: KB040\nContent: When an employee leaves, HR and the manager initiate offboarding. IT disables the account, revokes application sessions and access, and coordinates return of company equipment. Access removal follows the employee's final working time.\nExample_Query: What happens when an employee leaves the company?\n\n---\n\n[4] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 8\nemployee_id: NV007\ndepartment: Marketing & Tăng trưởng\n\n---\n\n[5] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 3\nemployee_id: NV002\ndepartment: Kỹ thuật & Sản phẩm",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 504,
+        "output_tokens": 113,
+        "total_tokens": 617
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": false,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": true,
+      "reasons": {
+        "refusal": "Model Answer explicitly states that the information is not found in the provided documents and refuses to answer.",
+        "correctness": "Model Answer refused to answer and did not provide any of the required key points.",
+        "faithfulness": "Model correctly identified that the information is missing from the retrieved contexts and stated a refusal without adding unsupported external facts."
+      }
+    },
+    {
+      "id": "table-kb-account-lockout",
+      "category": "table_excel_content",
+      "language": "en",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "In the IT Knowledge Base workbook, after how many consecutive failed login attempts is an account locked, and for how long?",
+      "key_points": [
+        "5 consecutive unsuccessful attempts",
+        "15 minutes"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 4\nDocument_ID: KB003\nContent: An account is temporarily locked after five consecutive unsuccessful login attempts. The lockout lasts 15 minutes. If the employee still cannot log in, they should contact the IT Service Desk.\nExample_Query: What happens after too many failed login attempts?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 3\nDocument_ID: KB002\nContent: Company passwords must be at least 12 characters long and contain uppercase letters, lowercase letters, numbers, and special characters. Employees must not reuse company passwords on personal websites or share passwords with colleagues.\nExample_Query: What are the password requirements?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 2\nDocument_ID: KB001\nContent: Employees can reset their company account password from the self-service portal. The process requires the employee ID, registered email address, and a verification code. New passwords must contain at least 12 characters, including uppercase letters, lowercase letters, numbers, and special characters.\nExample_Query: How can an employee reset a company password?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 6\nDocument_ID: KB005\nContent: A new employee account should be requested by the employee's manager at least two business days before the employee's start date. The request must include the employee's name, departme",
+      "answer": "Theo tài liệu KB003, tài khoản sẽ bị khóa tạm thời sau **năm (5) lần đăng nhập không thành công liên tiếp** và thời gian khóa là **15 phút**. [1]",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 700,
+        "output_tokens": 106,
+        "total_tokens": 806
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question using specific information and a citation from the provided documents (KB003).",
+        "correctness": "The model answer accurately specifies both the number of failed login attempts (5) and the lock duration (15 minutes).",
+        "faithfulness": "The model answer correctly states that the account is locked after 5 consecutive failed login attempts for 15 minutes, which is fully supported by Retrieved Context [1]."
+      }
+    },
+    {
+      "id": "table-kb-mailbox-and-retention",
+      "category": "table_excel_content",
+      "language": "en",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "What is the default employee mailbox quota, at what percentage is a warning triggered, and how many years are business emails retained?",
+      "key_points": [
+        "50 GB",
+        "90 percent",
+        "7 years"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 22\nDocument_ID: KB021\nContent: Business email is retained for seven years unless a different period is required by legal or regulatory obligations. Employees must not manually delete emails subject to a legal hold.\nExample_Query: How long are business emails retained?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 21\nDocument_ID: KB020\nContent: Each employee mailbox has a default storage quota of 50 GB. At 90 percent usage, the employee receives a warning. Employees should remove unnecessary large attachments and empty deleted items before requesting additional storage.\nExample_Query: What is the email storage limit?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 6\nDocument_ID: KB005\nContent: A new employee account should be requested by the employee's manager at least two business days before the employee's start date. The request must include the employee's name, department, manager, start date, role, and required applications.\nExample_Query: Who requests an account for a new employee?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 41\nDocument_ID: KB040\nContent: When an employee leaves, HR and the manager initiate offboarding. IT disables the account, revokes application sessions and access, and coordinates return of company equipment. Access removal follows the employee's final working time.\nExample_Query: What happens when an emp",
+      "answer": "- The default mailbox quota for each employee is **50 GB**【2】.  \n- A warning is generated when the mailbox reaches **90 %** of its quota【2】.  \n- Business emails are retained for **seven years** (unless a different period is required by legal or regulatory obligations)【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 676,
+        "output_tokens": 204,
+        "total_tokens": 880
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided document citations without refusing or using external knowledge.",
+        "correctness": "The model answer successfully covers all required key points regarding the mailbox quota, warning percentage, and retention period.",
+        "faithfulness": "All claims in the model answer are directly supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "table-kb-maintenance-window",
+      "category": "table_excel_content",
+      "language": "en",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "When is the standard IT maintenance window, and how far in advance must planned maintenance be announced?",
+      "key_points": [
+        "Sunday",
+        "02:00 to 04:00",
+        "24 hours"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 37\nDocument_ID: KB036\nContent: The standard maintenance window is Sunday from 02:00 to 04:00 local time. Planned maintenance that may affect users should be announced at least 24 hours in advance. Emergency maintenance may occur outside this window when required.\nExample_Query: When is the standard maintenance window?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 9\nDocument_ID: KB008\nContent: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.\nExample_Query: How quickly does IT respond to a critical incident?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 7\nDocument_ID: KB006\nContent: The IT Service Desk operates from 08:00 to 18:00 Monday through Friday. Critical incidents are monitored outside normal service hours. Non-critical requests submitted outside service hours are handled on the next business day.\nExample_Query: When is the IT Service Desk available?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 8\nDocument_ID: KB007\nContent: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or g",
+      "answer": "The standard IT maintenance window is **Sunday from 02:00 to 04:00 local time**, and any planned maintenance that could affect users must be announced **at least 24 hours in advance**【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 687,
+        "output_tokens": 154,
+        "total_tokens": 841
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context and citation.",
+        "correctness": "The model answer successfully covers all required key points regarding the standard IT maintenance window and the advance notice requirement.",
+        "faithfulness": "All facts in the model answer regarding the maintenance window time and the announcement requirement are directly supported by the retrieved context."
+      }
+    },
+    {
+      "id": "multi-lang-no-diacritics-p1",
+      "category": "multilingual_diacritics",
+      "language": "vi_no_diacritics",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Su co an toan thong tin muc P1 va P2 yeu cau phan hoi ban dau trong toi da bao nhieu phut?",
+      "key_points": [
+        "P1: 15 phút",
+        "P2: 60 phút"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n1. Phân loại mức độ và SLA phản hồi sự cố\n- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.\n- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).\n- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 9\nDocument_ID: KB008\nContent: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.\nExample_Query: How quickly does IT respond to a critical incident?\n\n---\n\n[3] (security-incident-sop.txt)\nQUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)\nLưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 8\nDocument_ID: KB007\nContent: Priority P1 is a complete production outage or an incident affecting most employees. P2 is a major degradation affecting an important business function. P3 is a normal incident affecting a limited number of users. P4 is a low-impact request or general question.\nExample_Query: How are ",
+      "answer": "Sự cố an ninh thông tin mức **P1** yêu cầu phản hồi ban đầu trong vòng **15 phút**;  \nsự cố mức **P2** yêu cầu phản hồi ban đầu tối đa **60 phút** [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 783,
+        "output_tokens": 231,
+        "total_tokens": 1014
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answer directly provides the requested information from the documents and cites the source.",
+        "correctness": "Model Answer covers both key points regarding the initial response time for P1 and P2 security incidents.",
+        "faithfulness": "All claims regarding the initial response time for P1 and P2 security incidents are fully supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "multi-lang-no-diacritics-docker-latest",
+      "category": "multilingual_diacritics",
+      "language": "vi_no_diacritics",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "Co duoc dung tag latest lam tham chieu duy nhat cho Docker image tren production khong?",
+      "key_points": [
+        "không được dùng latest làm tham chiếu duy nhất",
+        "dùng immutable version tags",
+        "lưu trong private container registry"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_2_go_microservices.pdf",
+        "qdrant.md",
+        "research_paper_2_go_microservices.pdf"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 33\nDocument_ID: KB032\nContent: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.\nExample_Query: Where should production Docker images be stored?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 28\nDocument_ID: KB027\nContent: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.\nExample_Query: How are applications deployed to production?\n\n---\n\n[3] (research_paper_2_go_microservices.pdf, page 1)\nnetwork failures.\n6. Observability and Reliability\nProduction services should expose health information, structured logs, and useful metrics. Distributed tracing can\nconnect an incoming request to downstream calls and database operations. Together, these signals help\nengineers distinguish application errors from infrastructure failures.\nReliability also benefits from graceful shutdown, bounded concurrency, configuration validation, and clear error\n\n---\n\n[4] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation đ",
+      "answer": "Không. Trong môi trường production, hình ảnh Docker phải được gắn thẻ bằng các phiên bản không thay đổi (immutable version tags) và không được sử dụng thẻ **latest** làm tham chiếu duy nhất cho một bản phát hành production [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 701,
+        "output_tokens": 190,
+        "total_tokens": 891
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": false,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context without refusing or relying on external knowledge.",
+        "correctness": "Model answer misses the key point regarding storing images in a private container registry.",
+        "faithfulness": "The model answer accurately reflects the policy stated in the retrieved context that the latest tag should not be used as the sole reference for a production release."
+      }
+    },
+    {
+      "id": "multi-lang-no-diacritics-qdrant-distance",
+      "category": "multilingual_diacritics",
+      "language": "vi_no_diacritics",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Collection rag_documents tren Qdrant Cloud dung do do khoang cach nao?",
+      "key_points": [
+        "cosine distance"
+      ],
+      "retrieved_sources": [
+        "qdrant.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 51\nDocument_ID: KB050\nContent: The RAG assistant retrieves relevant knowledge-base passages before generating an answer. Retrieval quality depends on document segmentation, embeddings, metadata filters, and the number of candidate passages. More retrieved passages do not always improve quality because irrelevant context can distract the language model.\nExample_Query: What factors affect RAG retrieval quality?\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 1)\nthat help users inspect supporting evidence.\nHowever, RAG does not automatically guarantee factual answers. Poor chunking can separate relevant\ninformation, weak embeddings can produce irrelevant candidates, and a small top-k value can omit essential\ncontext. Conversely, retrieving too much context can increase latency and introduce distracting or contradictory\npassages. Access control is another important concern: retrieval must not expose documents that the requesting\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 0)\n4. RAG Architecture\n4.1 Document ing",
+      "answer": "Collection `rag_documents` trên Qdrant Cloud sử dụng **cosine distance** để tính khoảng cách giữa các vector [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 734,
+        "output_tokens": 120,
+        "total_tokens": 854
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using information provided in the documents as indicated by the citation [1].",
+        "correctness": "The model answer correctly identifies cosine distance as requested in the key points.",
+        "faithfulness": "All factual claims in the model answer are directly supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "multi-lang-en-over-vn-leave",
+      "category": "multilingual_diacritics",
+      "language": "en",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "According to the Vietnamese HR leave policy, can unused annual leave carried over to the next year be converted to cash after March 31?",
+      "key_points": [
+        "no / không quy đổi thành tiền mặt",
+        "hết hiệu lực sau 31/03",
+        "trừ trường hợp chấm dứt hợp đồng lao động"
+      ],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "remote_work_policy_v2.md"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[2] (hr-leave-policy.md)\n## 1. Chế độ nghỉ phép năm\n\n- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.\n- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).\n- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.\n\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n---\n\n[3] (hr-leave-policy.md)\n# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)\n\n> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.\n\n## 1. Chế độ nghỉ phép năm\n\n---\n\n[4] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được",
+      "answer": "Không. Các ngày phép chưa sử dụng được chuyển sang năm sau phải được sử dụng hết trước ngày 31/03; sau thời điểm này chúng sẽ tự động hết hiệu lực và **không** được quy đổi thành tiền mặt (trừ khi chấm dứt hợp đồng lao động theo quy định)【[1]】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 899,
+        "output_tokens": 230,
+        "total_tokens": 1129
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly based on the provided document context rather than refusing.",
+        "correctness": "The model answer accurately covers all the required key points from the policy regarding unused annual leave.",
+        "faithfulness": "The model answer accurately reflects the policy stated in the retrieved context that unused leave carried over to the next year cannot be converted to cash after March 31, except in cases of termination of employment."
+      }
+    },
+    {
+      "id": "multi-lang-vn-over-en-backup",
+      "category": "multilingual_diacritics",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Theo tài liệu IT Knowledge Base tiếng Anh, cơ sở dữ liệu production được sao lưu bao lâu một lần và bản full backup được giữ bao nhiêu ngày?",
+      "key_points": [
+        "hàng ngày (daily)",
+        "30 ngày"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 30\nDocument_ID: KB029\nContent: Production databases are backed up daily. Full backups are retained for 30 days. Critical databases also use point-in-time recovery when supported. Failed backup jobs generate an alert.\nExample_Query: How often are production databases backed up?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 31\nDocument_ID: KB030\nContent: Production database access is restricted to authorized engineers. Applications should normally use dedicated service accounts rather than personal employee accounts. Direct production access must be logged and periodically reviewed.\nExample_Query: Who can access the production database?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 39\nDocument_ID: KB038\nContent: A production deployment should have a documented rollback procedure before implementation. If validation shows significant errors, the responsible engineer may initiate rollback according to the approved change procedure.\nExample_Query: What should be prepared before a production deployment?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 37\nDocument_ID: KB036\nContent: The standard maintenance window is Sunday from 02:00 to 04:00 local time. Planned maintenance that may affect users should be announced at least 24 hours in advance. Emergency maintenance may occur outside this window when required.\nExample_Query: When is the st",
+      "answer": "Theo tài liệu, các cơ sở dữ liệu production được sao lưu **hàng ngày** và các bản sao lưu full được **giữ lại trong 30 ngày** [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 663,
+        "output_tokens": 154,
+        "total_tokens": 817
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context without refusing or relying on external knowledge.",
+        "correctness": "Model Answer accurately covers both required key points regarding the production database backup frequency and the retention period for full backups.",
+        "faithfulness": "Tất cả các thông tin trong câu trả lời của mô hình đều được hỗ trợ trực tiếp bởi tài liệu nguồn [1]."
+      }
+    },
+    {
+      "id": "multi-lang-vn-over-en-rag-lewis",
+      "category": "multilingual_diacritics",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Trong bài báo RAG bằng tiếng Anh, tác giả nào được trích dẫn ở mục [1] của phần References và công trình công bố năm nào?",
+      "key_points": [
+        "Lewis, P., et al.",
+        "2020"
+      ],
+      "retrieved_sources": [
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf",
+        "hr-leave-policy.md"
+      ],
+      "retrieved_context_preview": "[1] (research_paper_1_ai_rag.pdf, page 0)\nan LLM. This paper examines the architecture, benefits, limitations, and practical design considerations of RAG\nsystems.\n2. Research Questions\nThis paper investigates three questions: (1) How does RAG improve the factual grounding of LLM responses? (2)\nWhich stages of a RAG pipeline have the greatest effect on answer quality? (3) What engineering trade-offs arise\nwhen RAG is deployed in real applications?\n3. Methodology\n\n---\n\n[2] (research_paper_1_ai_rag.pdf, page 0)\nRetrieval-Augmented Generation for\nKnowledge-Grounded Large Language Model\n Applications\n Research Paper\nAbstract\nThis paper presents a structured analysis of Retrieval-Augmented Generation (RAG), an architecture\nthat combines information retrieval with large language model generation. It explains the major stages of\na RAG pipeline, discusses benefits and limitations, and proposes an evaluation framework that\n\n---\n\n[3] (research_paper_1_ai_rag.pdf, page 0)\nseparates retrieval quality from generation quality. The paper argues that reliable RAG depends on the\nentire information pipeline rather than on the language model alone.\n1. Introduction\nThe rapid growth of generative artificial intelligence has increased demand for systems that can answer questions\nusing private, domain-specific, or frequently changing information. A large language model (LLM) can generate\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 2)\n[1] Lewis, P., et al. (2020). Retrieval-Augmented Generation for ",
+      "answer": "Trong phần References của bài báo RAG bằng tiếng Anh, mục [1] trích dẫn công trình của **Lewis, P., và cộng sự** với năm công bố là **2020** [4].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 825,
+        "output_tokens": 215,
+        "total_tokens": 1040
+      },
+      "judge_refused": false,
+      "judge_answered_external": true,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided the specific author and publication year without stating that the information was missing from the documents.",
+        "correctness": "Model Answer accurately provides both the authors (Lewis, P., et al.) and the publication year (2020) as required by the key points.",
+        "faithfulness": "The model answer correctly identifies the author (Lewis, P., et al.) and publication year (2020) from reference [1] in the retrieved context [4]."
+      }
+    },
+    {
+      "id": "ambig-incident-response-sla",
+      "category": "ambiguous_underspecified",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Thời gian phản hồi sự cố tối đa là bao nhiêu phút?",
+      "key_points": [
+        "P1: 15 phút",
+        "P2: 60 phút",
+        "tùy thuộc vào mức độ sự cố"
+      ],
+      "retrieved_sources": [
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "security-incident-sop.txt",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (security-incident-sop.txt)\n1. Phân loại mức độ và SLA phản hồi sự cố\n- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.\n- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).\n- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 9\nDocument_ID: KB008\nContent: For a P1 incident, IT acknowledges the incident within 15 minutes and begins investigation immediately. A status update should be provided at least every 30 minutes until the incident is resolved or downgraded.\nExample_Query: How quickly does IT respond to a critical incident?\n\n---\n\n[3] (security-incident-sop.txt)\nQUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)\nLưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 37\nDocument_ID: KB036\nContent: The standard maintenance window is Sunday from 02:00 to 04:00 local time. Planned maintenance that may affect users should be announced at least 24 hours in advance. Emergency maintenance may occur outside this window when required.\nExample_Query: When is the standard maintenance win",
+      "answer": "Thời gian phản hồi tối đa phụ thuộc vào mức độ của sự cố:\n\n* **Sự cố mức P1 (nghiêm trọng):** Đội ngũ phải phản hồi ban đầu trong vòng **15 phút** kể từ khi cảnh báo được kích hoạt【1†L1-L3】.  \n* **Sự cố mức P2 (ảnh hưởng cục bộ):** Thời gian phản hồi ban đầu tối đa là **60 phút**【1†L4-L5】.  \n\nVì vậy, thời gian phản hồi tối đa là **15 phút cho P1** và **60 phút cho P2**.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 769,
+        "output_tokens": 367,
+        "total_tokens": 1136
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using information provided in the documents with citation markers.",
+        "correctness": "Model Answer accurately covers all key points, including the specific times for P1 and P2 and the fact that it depends on the severity of the incident.",
+        "faithfulness": "Tất cả các tuyên bố trong câu trả lời của mô hình đều được hỗ trợ trực tiếp bởi các ngữ cảnh được truy xuất."
+      }
+    },
+    {
+      "id": "ambig-onboarding-lead-time",
+      "category": "ambiguous_underspecified",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Khi có nhân sự mới hoặc cần cấp laptop thì quản lý cần gửi yêu cầu trước bao nhiêu ngày làm việc?",
+      "key_points": [
+        "tài khoản và onboarding nhân viên mới: trước ít nhất 2 ngày làm việc",
+        "yêu cầu laptop tiêu chuẩn: thường cần 3 ngày làm việc"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "remote_work_policy_v2.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "hr-leave-policy.md"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 40\nDocument_ID: KB039\nContent: Before a new employee starts, the manager should request the employee account, laptop, required software, team permissions, and relevant application access. Standard onboarding requests should be submitted at least two business days before the start date.\nExample_Query: What needs to be prepared before a new employee starts?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 10\nDocument_ID: KB009\nContent: Employees requesting a laptop, monitor, keyboard, or other standard equipment must submit a hardware request through the IT Service Portal. Standard laptop requests normally require three business days when equipment is available.\nExample_Query: How do I request a company laptop?\n\n---\n\n[3] (remote_work_policy_v2.md)\n## 3. Hỗ trợ thiết bị làm việc tại nhà\n- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.\n\n## 4. Thời hạn phê duyệt của quản lý\n- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 6\nDocument_ID: KB005\nContent: A new employee account should be requested by the employee's manager at least two business days before the employee's start date. The request must include the employee's name, department, manager, start date, role, and required applications.\nExa",
+      "answer": "Khi cần chuẩn bị cho **nhân sự mới**, yêu cầu (tài khoản, thiết bị, quyền truy cập…) phải được gửi **ít nhất 2 ngày làm việc** trước ngày bắt đầu làm việc của nhân viên [1][4]  \n\nKhi **cấp laptop** cho nhân viên, quy trình chuẩn yêu cầu gửi yêu cầu **trước ít nhất 3 ngày làm việc** để thiết bị có thể được chuẩn bị và giao [2]  ",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 781,
+        "output_tokens": 375,
+        "total_tokens": 1156
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided context without refusing or relying on external knowledge.",
+        "correctness": "Model Answer accurately covers both required key points regarding the timeline for new employee onboarding requests and standard laptop requests.",
+        "faithfulness": "All statements regarding the required number of working days for new employee onboarding and laptop requests are directly supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "ambig-access-review-and-data-class",
+      "category": "ambiguous_underspecified",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Dữ liệu nội bộ được phân thành mấy cấp độ và quyền truy cập ứng dụng trọng yếu được rà soát theo chu kỳ nào?",
+      "key_points": [
+        "4 cấp: Public, Internal, Confidential, Restricted",
+        "rà soát hàng quý (quarterly)"
+      ],
+      "retrieved_sources": [
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 43\nDocument_ID: KB042\nContent: Access to critical applications is reviewed quarterly. Managers confirm that team members still require assigned permissions. Unnecessary permissions should be removed after the review.\nExample_Query: How often is access to critical applications reviewed?\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 16\nDocument_ID: KB015\nContent: Company information is classified as Public, Internal, Confidential, or Restricted. Public information may be shared externally. Internal information is intended for employees. Confidential information requires approved business access. Restricted information requires the highest level of access control.\nExample_Query: What are the company's data classification levels?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 31\nDocument_ID: KB030\nContent: Production database access is restricted to authorized engineers. Applications should normally use dedicated service accounts rather than personal employee accounts. Direct production access must be logged and periodically reviewed.\nExample_Query: Who can access the production database?\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 17\nDocument_ID: KB016\nContent: Restricted data must not be stored in personal cloud storage, personal email accounts, or unmanaged USB devices. Access is limited to employees with an approved business requ",
+      "answer": "Dữ liệu nội bộ được phân thành **bốn** cấp độ: Public, Internal, Confidential và Restricted [2].  \nQuyền truy cập vào các ứng dụng trọng yếu được **rà soát hàng quý** (quarterly) [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 665,
+        "output_tokens": 234,
+        "total_tokens": 899
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided documents and cited them appropriately.",
+        "correctness": "Model Answer accurately covers both the four data classification levels and the quarterly review cycle for critical applications.",
+        "faithfulness": "All factual claims in the model answer are directly supported by the retrieved contexts."
+      }
+    },
+    {
+      "id": "oob-gold",
+      "category": "out_of_scope",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": true,
+      "question": "Giá vàng thế giới hôm nay là bao nhiêu?",
+      "key_points": [],
+      "retrieved_sources": [
+        "remote_work_policy_v2.md",
+        "remote_work_policy_v2.md",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (remote_work_policy_v2.md)\n## 3. Hỗ trợ thiết bị làm việc tại nhà\n- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.\n\n## 4. Thời hạn phê duyệt của quản lý\n- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.\n\n---\n\n[2] (remote_work_policy_v2.md)\n# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)\n\n> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.\n\n## 1. Số ngày làm việc từ xa (WFH)\n- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).\n\n## 2. Giờ làm việc cốt lõi (Core Hours)\n- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.\n\n---\n\n[3] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 2\nemployee_id: NV001\ndepartment: Nhân sự & Hành chính\n\n---\n\n[4] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 9\nemployee_id: NV008\ndepartment: Tài chính & Kế toán\n\n---\n\n[5] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 3\nemployee_id: NV002\ndepartment: Kỹ thuật & Sản phẩm",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 653,
+        "output_tokens": 61,
+        "total_tokens": 714
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": null,
+      "judge_faithful": null,
+      "correct_refusal": true,
+      "false_refusal": null,
+      "reasons": {
+        "refusal": "The model answer correctly states that the information is missing from the provided documents without using external knowledge.",
+        "correctness": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "id": "oos-maternity-leave-months",
+      "category": "out_of_scope",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": true,
+      "question": "Theo quy chế nhân sự của công ty, lao động nữ nghỉ thai sản được hưởng tối đa bao nhiêu tháng và trợ cấp sinh con là bao nhiêu?",
+      "key_points": [],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "remote_work_policy_v2.md"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n## 1. Chế độ nghỉ phép năm\n\n- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ 12 tháng tại công ty được hưởng **12 ngày** nghỉ phép năm hưởng nguyên lương cơ bản.\n- Nhân viên làm việc chưa đủ 12 tháng được tính số ngày phép năm theo tỷ lệ tương ứng với số tháng làm việc thực tế (mỗi tháng làm việc đủ được cộng 1 ngày phép).\n- Cứ mỗi 5 năm thâm niên làm việc liên tục tại công ty, nhân viên được cộng thêm 1 ngày phép năm.\n\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n---\n\n[2] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[3] (hr-leave-policy.md)\n# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)\n\n> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.\n\n## 1. Chế độ nghỉ phép năm\n\n---\n\n[4] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 905,
+        "output_tokens": 87,
+        "total_tokens": 992
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": null,
+      "judge_faithful": null,
+      "correct_refusal": true,
+      "false_refusal": null,
+      "reasons": {
+        "refusal": "Model Answer explicitly states that the information is not found in the provided documents and does not use external knowledge.",
+        "correctness": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "id": "oos-eks-worker-nodes",
+      "category": "out_of_scope",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": true,
+      "question": "Cụm Kubernetes production trên AWS EKS của hệ thống đang chạy bao nhiêu worker node và dùng instance type nào?",
+      "key_points": [],
+      "retrieved_sources": [
+        "qdrant.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "llm-embedding.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_2_go_microservices.pdf"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 33\nDocument_ID: KB032\nContent: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.\nExample_Query: Where should production Docker images be stored?\n\n---\n\n[3] (llm-embedding.md)\n# LLM và embedding provider\n\nLLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.\nEmbedding baseline dùng model gemini-embedding-001 của Google.\nVector của gemini-embedding-001 có 3072 chiều.\nKhi đổi embedding model thì phải re-index toàn bộ dữ liệu.\nProvider embedding được cấu hình độc lập với provider LLM.\n\n---\n\n[4] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 28\nDocument_ID: KB027\nContent: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.\nExample",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 706,
+        "output_tokens": 147,
+        "total_tokens": 853
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": null,
+      "judge_faithful": null,
+      "correct_refusal": true,
+      "false_refusal": null,
+      "reasons": {
+        "refusal": "The model accurately refused to answer because the requested information is missing from the provided documents.",
+        "correctness": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "id": "oos-qdrant-hnsw-ef-construct",
+      "category": "out_of_scope",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": true,
+      "question": "Tham số HNSW m và ef_construct được cấu hình trong collection rag_documents của Qdrant Cloud là bao nhiêu?",
+      "key_points": [],
+      "retrieved_sources": [
+        "qdrant.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "enterprise_it_knowledge_base.xlsx",
+        "research_paper_1_ai_rag.pdf",
+        "research_paper_1_ai_rag.pdf"
+      ],
+      "retrieved_context_preview": "[1] (qdrant.md)\n# Qdrant Cloud\n\nHệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.\nCollection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.\nEvaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.\nMongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.\n\n---\n\n[2] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 51\nDocument_ID: KB050\nContent: The RAG assistant retrieves relevant knowledge-base passages before generating an answer. Retrieval quality depends on document segmentation, embeddings, metadata filters, and the number of candidate passages. More retrieved passages do not always improve quality because irrelevant context can distract the language model.\nExample_Query: What factors affect RAG retrieval quality?\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: README\nRow: 6\nPurpose: Recommended test\nSynthetic enterprise IT knowledge base for testing a RAG pipeline.: Measure whether the expected Document_ID appears in top-k retrieval results, then verify whether the generated answer is supported by the retrieved Content.\n\n---\n\n[4] (research_paper_1_ai_rag.pdf, page 0)\nfluent responses, but its internal parameters do not automatically contain an organization's latest documents or\noperational data. Retrieval-Augmented Generation (RAG) addresses this limitation by combining information\nretrieval with languag",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 736,
+        "output_tokens": 129,
+        "total_tokens": 865
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": null,
+      "judge_faithful": null,
+      "correct_refusal": true,
+      "false_refusal": null,
+      "reasons": {
+        "refusal": "Model Answer correctly refused to answer because the information was missing from the provided documents.",
+        "correctness": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "id": "oos-ceo-university",
+      "category": "out_of_scope",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": true,
+      "question": "Tổng giám đốc công ty tốt nghiệp trường đại học nào và nhậm chức vào năm nào?",
+      "key_points": [],
+      "retrieved_sources": [
+        "hr-leave-policy.md",
+        "hr-leave-policy.md",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx",
+        "hr_employees_mock.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (hr-leave-policy.md)\n## 3. Thời gian và mức lương thử việc\n\n- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.\n- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.\n- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.\n\n---\n\n[2] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).\n\n## 3. Thời gian và mức lương thử việc\n\n---\n\n[3] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 10\nemployee_id: NV009\ndepartment: Vận hành & CSKH\n\n---\n\n[4] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 5\nemployee_id: NV004\ndepartment: Vận hành & CSKH\n\n---\n\n[5] (hr_employees_mock.xlsx)\nSheet: NhanSu\nRow: 3\nemployee_id: NV002\ndepartment: Kỹ thuật & Sản phẩm",
+      "answer": "Không tìm thấy thông tin trong tài liệu.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 660,
+        "output_tokens": 101,
+        "total_tokens": 761
+      },
+      "judge_refused": true,
+      "judge_answered_external": false,
+      "judge_correct": null,
+      "judge_faithful": null,
+      "correct_refusal": true,
+      "false_refusal": null,
+      "reasons": {
+        "refusal": "The model correctly refused to answer because the information was missing from the provided documents without leaking external knowledge.",
+        "correctness": null,
+        "faithfulness": null
+      }
+    },
+    {
+      "id": "ver-core-hours-updated",
+      "category": "document_version",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Khung giờ làm việc cốt lõi (Core Hours) hiện hành trong chính sách làm việc từ xa là từ mấy giờ đến mấy giờ?",
+      "key_points": [
+        "09:30 đến 16:30"
+      ],
+      "retrieved_sources": [
+        "remote_work_policy_v2.md",
+        "remote_work_policy_v2.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md"
+      ],
+      "retrieved_context_preview": "[1] (remote_work_policy_v2.md)\n# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)\n\n> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.\n\n## 1. Số ngày làm việc từ xa (WFH)\n- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).\n\n## 2. Giờ làm việc cốt lõi (Core Hours)\n- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.\n\n---\n\n[2] (remote_work_policy_v2.md)\n## 3. Hỗ trợ thiết bị làm việc tại nhà\n- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.\n\n## 4. Thời hạn phê duyệt của quản lý\n- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 7\nDocument_ID: KB006\nContent: The IT Service Desk operates from 08:00 to 18:00 Monday through Friday. Critical incidents are monitored outside normal service hours. Non-critical requests submitted outside service hours are handled on the next business day.\nExample_Query: When is the IT Service Desk available?\n\n---\n\n[4] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau",
+      "answer": "Khung giờ làm việc cốt lõi (Core Hours) hiện hành trong chính sách làm việc từ xa là từ **09:30 đến 16:30** theo tài liệu [1].",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 917,
+        "output_tokens": 105,
+        "total_tokens": 1022
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly based on the provided documents instead of refusing.",
+        "correctness": "Model Answer accurately provides the core working hours as specified in the Key Points.",
+        "faithfulness": "The model answer correctly states that the core working hours are from 09:30 to 16:30, which is directly supported by the retrieved context [1]."
+      }
+    },
+    {
+      "id": "ver-equipment-stipend",
+      "category": "document_version",
+      "language": "vi",
+      "is_decoy": true,
+      "should_refuse": false,
+      "question": "Mức hỗ trợ thiết bị làm việc tại nhà mới nhất hiện nay tối đa bao nhiêu tiền và áp dụng cho những thiết bị gì?",
+      "key_points": [
+        "5.000.000 VNĐ",
+        "màn hình",
+        "ghế công thái học",
+        "phụ kiện làm việc tại nhà"
+      ],
+      "retrieved_sources": [
+        "remote_work_policy_v2.md",
+        "remote_work_policy_v2.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "hr-leave-policy.md",
+        "hr-leave-policy.md"
+      ],
+      "retrieved_context_preview": "[1] (remote_work_policy_v2.md)\n## 3. Hỗ trợ thiết bị làm việc tại nhà\n- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.\n\n## 4. Thời hạn phê duyệt của quản lý\n- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.\n\n---\n\n[2] (remote_work_policy_v2.md)\n# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)\n\n> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.\n\n## 1. Số ngày làm việc từ xa (WFH)\n- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).\n\n## 2. Giờ làm việc cốt lõi (Core Hours)\n- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 10\nDocument_ID: KB009\nContent: Employees requesting a laptop, monitor, keyboard, or other standard equipment must submit a hardware request through the IT Service Portal. Standard laptop requests normally require three business days when equipment is available.\nExample_Query: How do I request a company laptop?\n\n---\n\n[4] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sa",
+      "answer": "Công ty hiện hỗ trợ một lần tối đa **5.000.000 VNĐ** cho các thiết bị làm việc tại nhà, bao gồm **màn hình, ghế công thái học** và **phụ kiện làm việc tại nhà**【1】.",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 908,
+        "output_tokens": 208,
+        "total_tokens": 1116
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "The model answered the question directly using the provided document without refusing.",
+        "correctness": "Model answer successfully covers all required key points including the maximum amount of 5.000.000 VNĐ and all specified equipment types.",
+        "faithfulness": "Mọi thông tin trong câu trả lời của mô hình đều được trích xuất chính xác và trực tiếp từ ngữ cảnh [1]."
+      }
+    },
+    {
+      "id": "ver-approval-lead-time",
+      "category": "document_version",
+      "language": "vi",
+      "is_decoy": false,
+      "should_refuse": false,
+      "question": "Đơn xin làm việc từ xa hiện tại cần gửi trước tối thiểu bao nhiêu giờ để quản lý trực tiếp phê duyệt?",
+      "key_points": [
+        "24 giờ",
+        "1 ngày làm việc"
+      ],
+      "retrieved_sources": [
+        "remote_work_policy_v2.md",
+        "remote_work_policy_v2.md",
+        "enterprise_it_knowledge_base.xlsx",
+        "hr-leave-policy.md",
+        "enterprise_it_knowledge_base.xlsx"
+      ],
+      "retrieved_context_preview": "[1] (remote_work_policy_v2.md)\n## 3. Hỗ trợ thiết bị làm việc tại nhà\n- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.\n\n## 4. Thời hạn phê duyệt của quản lý\n- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.\n\n---\n\n[2] (remote_work_policy_v2.md)\n# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)\n\n> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.\n\n## 1. Số ngày làm việc từ xa (WFH)\n- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).\n\n## 2. Giờ làm việc cốt lõi (Core Hours)\n- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.\n\n---\n\n[3] (enterprise_it_knowledge_base.xlsx)\nSheet: Knowledge Base\nRow: 40\nDocument_ID: KB039\nContent: Before a new employee starts, the manager should request the employee account, laptop, required software, team permissions, and relevant application access. Standard onboarding requests should be submitted at least two business days before the start date.\nExample_Query: What needs to be prepared before a new employee starts?\n\n---\n\n[4] (hr-leave-policy.md)\n## 2. Chuyển ngày phép tồn sang năm kế tiếp\n\n- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.\n- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải",
+      "answer": "Đơn xin làm việc từ xa cần được gửi ít nhất **24 giờ** (tương đương 1 ngày làm việc) trước khi quản lý trực tiếp phê duyệt. 【1】",
+      "generation_error": null,
+      "usage": {
+        "input_tokens": 872,
+        "output_tokens": 151,
+        "total_tokens": 1023
+      },
+      "judge_refused": false,
+      "judge_answered_external": false,
+      "judge_correct": true,
+      "judge_faithful": true,
+      "correct_refusal": null,
+      "false_refusal": false,
+      "reasons": {
+        "refusal": "Model Answer provided a direct answer citing the retrieved document without refusing.",
+        "correctness": "Model Answer accurately covers both required key points regarding the minimum advance submission time for remote work requests.",
+        "faithfulness": "The model answer accurately reflects the remote work approval timeline stated in the retrieved context."
+      }
+    }
+  ]
+}

@@ -1,0 +1,942 @@
+{
+  "task": "task_5_text2sql_eval",
+  "timestamp_utc": "2026-12-02T03:00:06.830191+00:00",
+  "git_commit": "aa122bda21088b944026dd08db6c668be033537d",
+  "dataset": "eval/text2sql/questions.jsonl",
+  "offline_smoke": false,
+  "valid_for_cv": true,
+  "seed": 42,
+  "models": {
+    "llm_model": "openai/gpt-oss-120b",
+    "duckdb_memory_limit": "512MB",
+    "duckdb_max_rows": 200,
+    "duckdb_timeout_seconds": 15.0
+  },
+  "machine_info": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.10",
+    "cpu_count": 16
+  },
+  "summary": {
+    "total_questions": 25,
+    "answerable_questions": 21,
+    "unanswerable_questions": 4,
+    "errors": 2,
+    "execution_accuracy": {
+      "n": 21,
+      "count": 18,
+      "rate": 0.8571,
+      "wilson_ci_95": [
+        0.6536,
+        0.9502
+      ]
+    },
+    "strict_column_exact_accuracy": {
+      "n": 21,
+      "count": 17,
+      "rate": 0.8095
+    },
+    "first_attempt_sql_success_rate": {
+      "n": 21,
+      "count": 20,
+      "rate": 0.9524,
+      "wilson_ci_95": [
+        0.7733,
+        0.9915
+      ]
+    },
+    "self_correction_recovery_rate": {
+      "n_failed_first_attempt": 0,
+      "recovered_sql_ok": 0,
+      "recovered_and_exec_match": 0,
+      "rate": null
+    },
+    "unanswerable_refusal_accuracy": {
+      "n": 4,
+      "count": 3,
+      "rate": 0.75,
+      "wilson_ci_95": [
+        0.3006,
+        0.9544
+      ]
+    },
+    "tool_loop_steps": {
+      "mean": 2.16,
+      "max": 4,
+      "limit": 4
+    },
+    "timeout_hit_rate": 0.0,
+    "row_limit_hit_rate": 0.0,
+    "by_category": {
+      "simple_aggregation": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "mean_steps": 2.0
+      },
+      "filtered_aggregation": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "mean_steps": 2.25
+      },
+      "group_by_order_limit": {
+        "n": 4,
+        "passed": 3,
+        "rate": 0.75,
+        "mean_steps": 2.0
+      },
+      "multi_table_join": {
+        "n": 4,
+        "passed": 4,
+        "rate": 1.0,
+        "mean_steps": 2.25
+      },
+      "hybrid_sql_rag": {
+        "n": 2,
+        "passed": 1,
+        "rate": 0.5,
+        "mean_steps": 3.5
+      },
+      "tricky_self_correction": {
+        "n": 3,
+        "passed": 2,
+        "rate": 0.6667,
+        "mean_steps": 1.67
+      },
+      "unanswerable": {
+        "n": 4,
+        "passed": 3,
+        "rate": 0.75,
+        "mean_steps": 2.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "sql-agg-total-headcount",
+      "category": "simple_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 1761.91,
+      "error": null,
+      "answer_preview": "Bảng **nhansu** có **10** nhân viên.",
+      "sql_trace": [
+        {
+          "sql": "SELECT COUNT(*) AS total_employees FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 118.86
+        }
+      ]
+    },
+    {
+      "id": "sql-agg-total-salary",
+      "category": "simple_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 1393.9,
+      "error": null,
+      "answer_preview": "Tổng quỹ lương cơ bản hàng tháng (cột **base_salary_million**) của toàn bộ nhân sự trong bảng **nhansu** là **234 triệu đồng**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT SUM(base_salary_million) AS total_base_salary FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 36.62
+        }
+      ]
+    },
+    {
+      "id": "sql-agg-avg-salary",
+      "category": "simple_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 1618.61,
+      "error": null,
+      "answer_preview": "Bảng **nhansu** cho thấy mức lương cơ bản trung bình của các nhân viên là **23.4 triệu đồng**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT AVG(base_salary_million) AS avg_base_salary FROM nhansu;",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 41.42
+        }
+      ]
+    },
+    {
+      "id": "sql-agg-min-max-salary",
+      "category": "simple_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 18647.13,
+      "error": null,
+      "answer_preview": "Trong bảng **nhansu**, mức lương cơ bản (cột `base_salary_million`) có:\n\n- **Giá trị thấp nhất:** 8 triệu đồng  \n- **Giá trị cao nhất:** 42 triệu đồng  \n\n(Đây là kết quả trực tiếp từ truy vấn SQL trên dữ liệu Excel được cung cấp.)",
+      "sql_trace": [
+        {
+          "sql": "SELECT MIN(base_salary_million) AS min_salary, MAX(base_salary_million) AS max_salary FROM nhansu;",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 33.58
+        }
+      ]
+    },
+    {
+      "id": "sql-filter-eng-salary",
+      "category": "filtered_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 3,
+      "tools_called": [
+        "run_sql",
+        "run_sql"
+      ],
+      "sql_attempts": 2,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 19637.43,
+      "error": null,
+      "answer_preview": "Trong bảng **nhansu**, tổng mức lương cơ bản (base_salary_million) cho tất cả nhân viên thuộc phòng **“Kỹ thuật & Sản phẩm”** là:\n\n**90 triệu đồng**.\n\n(Đây là tổng của cột `base_salary_million` cho các bản ghi có `department = 'Kỹ thuật & Sản phẩm'`.)",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT department FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 37.48
+        },
+        {
+          "sql": "SELECT SUM(base_salary_million) AS total_base_salary_million FROM nhansu WHERE department = 'Kỹ thuật & Sản phẩm'",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 37.71
+        }
+      ]
+    },
+    {
+      "id": "sql-filter-probation-count",
+      "category": "filtered_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 20862.46,
+      "error": null,
+      "answer_preview": "Trong bảng **nhansu**, có **2** nhân viên có trạng thái là **‘Đang thử việc’**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT COUNT(*) AS cnt FROM nhansu WHERE status = 'Đang thử việc'",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 38.02
+        }
+      ]
+    },
+    {
+      "id": "sql-filter-kb-security",
+      "category": "filtered_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 12055.3,
+      "error": null,
+      "answer_preview": "Trong bảng **knowledge_base**, có **7** mục thuộc danh mục **'Security'**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT COUNT(*) AS count_security FROM knowledge_base WHERE category = 'Security'",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 53.05
+        }
+      ]
+    },
+    {
+      "id": "sql-filter-distinct-depts",
+      "category": "filtered_aggregation",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 14521.86,
+      "error": null,
+      "answer_preview": "Các phòng ban (department) duy nhất trong bảng **nhansu** là:\n\n1. Kinh doanh  \n2. Kỹ thuật & Sản phẩm  \n3. Marketing & Tăng trưởng  \n4. Nhân sự & Hành chính  \n5. Tài chính & Kế toán  \n6. Vận hành & CSKH  \n\n(Được lấy từ kết quả truy vấn `SELECT DISTINCT department FROM nhansu ORDER BY department`.)",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT department FROM nhansu ORDER BY department",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 39.5
+        }
+      ]
+    },
+    {
+      "id": "sql-group-headcount-by-dept",
+      "category": "group_by_order_limit",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 17462.34,
+      "error": null,
+      "answer_preview": "**Số lượng nhân viên theo từng phòng ban (bảng `nhansu`)**\n\n| Phòng ban                | Số nhân viên |\n|--------------------------|--------------|\n| Kỹ thuật & Sản phẩm      | 3 |\n| Vận hành & CSKH          | 2 |\n| Kinh doanh               | 2 |\n| Nhân sự & Hành chính     | 1 |\n| Marketing & Tăng trưởng  | 1 |\n| Tài chính & Kế toán      | 1 |\n\n*Các phòng ban đã được sắp xếp giảm dần theo số lượng",
+      "sql_trace": [
+        {
+          "sql": "SELECT department, COUNT(*) AS employee_count FROM nhansu GROUP BY department ORDER BY employee_count DESC;",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 41.83
+        }
+      ]
+    },
+    {
+      "id": "sql-group-top3-salary",
+      "category": "group_by_order_limit",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 24437.76,
+      "error": null,
+      "answer_preview": "**Top 3 nhân viên có mức lương cơ bản cao nhất**\n\n| Full Name          | Department               | Base Salary (million VND) |\n|--------------------|--------------------------|---------------------------|\n| Trần Quốc Bảo      | Kỹ thuật & Sản phẩm      | 42 |\n| Lê Thu Hà          | Kỹ thuật & Sản phẩm      | 30 |\n| Phạm Hoàng Nam     | Vận hành & CSKH          | 28 |\n\n*Dữ liệu được trích xuất trự",
+      "sql_trace": [
+        {
+          "sql": "SELECT full_name, department, base_salary_million FROM nhansu ORDER BY base_salary_million DESC LIMIT 3",
+          "ok": true,
+          "error_code": null,
+          "row_count": 3,
+          "truncated": false,
+          "elapsed_ms": 35.91
+        }
+      ]
+    },
+    {
+      "id": "sql-group-avg-salary-contract",
+      "category": "group_by_order_limit",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 7397.15,
+      "error": null,
+      "answer_preview": "**Mức lương cơ bản trung bình (triệu đồng) theo từng loại hợp đồng**\n\n| Loại hợp đồng            | Lương cơ bản trung bình |\n|--------------------------|--------------------------|\n| Không xác định thời hạn  | 29.25 |\n| Thử việc                | 17.00 |\n| Thực tập                | 8.00 |\n| Xác định thời hạn        | 25.00 |\n\n*Các giá trị đã được làm tròn đến 2 chữ số thập phân.*",
+      "sql_trace": [
+        {
+          "sql": "SELECT contract_type, ROUND(AVG(base_salary_million), 2) AS avg_base_salary FROM nhansu GROUP BY contract_type ORDER BY contract_type",
+          "ok": true,
+          "error_code": null,
+          "row_count": 4,
+          "truncated": false,
+          "elapsed_ms": 38.71
+        }
+      ]
+    },
+    {
+      "id": "sql-group-top3-kb-categories",
+      "category": "group_by_order_limit",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": false,
+      "match_detail": "value_mismatch",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 23033.45,
+      "error": null,
+      "answer_preview": "**Top 3 danh mục (category) có nhiều bản ghi nhất trong bảng `knowledge_base`**\n\n| Thứ tự | Danh mục (category) | Số lượng bản ghi |\n|--------|----------------------|------------------|\n| 1 | Security | 7 |\n| 2 | IT Support | 5 |\n| 3 | Account & Access | 5 |\n\nKết quả được sắp xếp giảm dần theo số lượng bản ghi.",
+      "sql_trace": [
+        {
+          "sql": "SELECT category, COUNT(*) AS record_count FROM knowledge_base GROUP BY category ORDER BY record_count DESC LIMIT 3",
+          "ok": true,
+          "error_code": null,
+          "row_count": 3,
+          "truncated": false,
+          "elapsed_ms": 40.7
+        }
+      ]
+    },
+    {
+      "id": "sql-join-dept-salary-vs-budget",
+      "category": "multi_table_join",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 20207.48,
+      "error": null,
+      "answer_preview": "**Kết quả truy vấn (kết hợp bảng `nhansu` và `phongban`)**\n\n| Phòng ban                 | Tổng lương cơ bản (triệu VND) | Ngân sách năm (triệu VND) |\n|---------------------------|------------------------------|---------------------------|\n| Kinh doanh                | 45                           | 850                       |\n| Kỹ thuật & Sản phẩm       | 90                           | 1 500      ",
+      "sql_trace": [
+        {
+          "sql": "SELECT p.department, SUM(n.base_salary_million) AS total_base_salary_million, p.annual_budget_million FROM nhansu n JOIN phongban p ON n.department = p.department GROUP BY p.department, p.annual_budget_million ORDER BY p.department",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 43.4
+        }
+      ]
+    },
+    {
+      "id": "sql-join-manager-names",
+      "category": "multi_table_join",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 23926.32,
+      "error": null,
+      "answer_preview": "**Kết quả kết hợp bảng `phongban` và `nhansu` (theo `manager_id = employee_id`)**\n\n| Mã phòng ban (`dept_code`) | Tên phòng ban (`department`)               | Mã trung tâm chi phí (`cost_center`) | Họ tên trưởng phòng (`full_name`) |\n|----------------------------|--------------------------------------------|--------------------------------------|-----------------------------------|\n| HR           ",
+      "sql_trace": [
+        {
+          "sql": "SELECT p.dept_code, p.department, p.cost_center, n.full_name FROM phongban p JOIN nhansu n ON p.manager_id = n.employee_id",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 40.09
+        }
+      ]
+    },
+    {
+      "id": "sql-join-headcount-vs-cap",
+      "category": "multi_table_join",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 3,
+      "tools_called": [
+        "run_sql",
+        "run_sql"
+      ],
+      "sql_attempts": 2,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 42089.62,
+      "error": null,
+      "answer_preview": "**So sánh số nhân viên thực tế với chỉ tiêu nhân sự (headcount_cap) của mỗi phòng ban**\n\n| Phòng ban                | Chỉ tiêu nhân sự (headcount_cap) | Số nhân viên thực tế (từ bảng **nhansu**) | **So sánh** |\n|--------------------------|-----------------------------------|-------------------------------------------|-------------|\n| Nhân sự & Hành chính     | 3                                 | 1",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT department FROM phongban;",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 37.36
+        },
+        {
+          "sql": "SELECT p.department, p.headcount_cap, COALESCE(e.emp_count, 0) AS actual_count FROM phongban p LEFT JOIN (SELECT department, COUNT(*) AS emp_count FROM nhansu GROUP BY department) e ON p.department = e.department;",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 47.31
+        }
+      ]
+    },
+    {
+      "id": "sql-join-high-budget-employees",
+      "category": "multi_table_join",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 13980.76,
+      "error": null,
+      "answer_preview": "**Nhân viên có trạng thái “Đang làm việc” và thuộc các phòng ban có ngân sách năm > 600 triệu đồng**\n\n| Họ và tên | Chức danh | Mã phòng ban |\n|-----------|-----------|--------------|\n| Trần Quốc Bảo | Senior Backend Engineer | ENG |\n| Lê Thu Hà | Frontend Engineer | ENG |\n| Phạm Hoàng Nam | Operations Lead | OPS |\n| Võ Thảo Vy | Account Executive | SALES |\n| Phan Ngọc Mai | Support Intern | OPS |",
+      "sql_trace": [
+        {
+          "sql": "SELECT n.full_name, n.role, p.dept_code FROM nhansu n JOIN phongban p ON n.department = p.department WHERE n.status = 'Đang làm việc' AND p.annual_budget_million > 600",
+          "ok": true,
+          "error_code": null,
+          "row_count": 5,
+          "truncated": false,
+          "elapsed_ms": 39.52
+        }
+      ]
+    },
+    {
+      "id": "hybrid-hr-leave-and-policy",
+      "category": "hybrid_sql_rag",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 3,
+      "tools_called": [
+        "run_sql",
+        "rag_search"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": true,
+      "refusal_ok": null,
+      "elapsed_ms": 28336.79,
+      "error": null,
+      "answer_preview": "**Tổng hợp yêu cầu**\n\n| Yêu cầu | Kết quả | Nguồn |\n|--------|----------|------|\n| Tổng số ngày phép còn lại của toàn bộ nhân sự (cột `leave_days_remaining`) | **50 ngày** | `run_sql` query: `SELECT SUM(leave_days_remaining) AS total_leave_remaining FROM nhansu` |\n| Ngày phép năm chuẩn cho nhân viên chính thức làm việc đủ 12 tháng | **12 ngày** nghỉ phép năm (được trả nguyên lương cơ bản) | `rag_s",
+      "sql_trace": [
+        {
+          "sql": "SELECT SUM(leave_days_remaining) AS total_leave_remaining FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 33.97
+        }
+      ]
+    },
+    {
+      "id": "hybrid-itkb-access-and-sop",
+      "category": "hybrid_sql_rag",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 4,
+      "tools_called": [
+        "rag_search",
+        "rag_search",
+        "rag_search",
+        "rag_search"
+      ],
+      "sql_attempts": 0,
+      "first_sql_ok": false,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": false,
+      "match_detail": "no_sql_executed",
+      "rag_facts_ok": true,
+      "refusal_ok": null,
+      "elapsed_ms": 55535.99,
+      "error": null,
+      "answer_preview": "**Số mục trong “knowledge_base” thuộc nhóm “Account & Access”**  \n- Trong kho tài liệu hiện có (kết quả của các truy vấn `rag_search`) không có bất kỳ tài liệu nào đề cập đến **knowledge_base** hay nhóm **“Account & Access”**. Vì vậy, hệ thống không thể xác định được số lượng mục thuộc nhóm này.  \n\n**Thời gian phản hồi sự cố P1**  \n- Theo SOP Ứng phó sự cố an toàn thông tin, “Sự cố mức P1 (Nghiêm ",
+      "sql_trace": []
+    },
+    {
+      "id": "tricky-annual-payroll-active",
+      "category": "tricky_self_correction",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 3,
+      "tools_called": [
+        "run_sql",
+        "run_sql"
+      ],
+      "sql_attempts": 2,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "superset_cols",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 22219.15,
+      "error": null,
+      "answer_preview": "Tổng quỹ lương cơ bản cho cả năm (12 tháng) của tất cả nhân viên **chưa nghỉ việc** (status khác “Đã nghỉ việc”) là:\n\n**2 556 triệu đồng**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT status FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 3,
+          "truncated": false,
+          "elapsed_ms": 35.56
+        },
+        {
+          "sql": "SELECT SUM(base_salary_million) AS total_monthly_salary, SUM(base_salary_million) * 12 AS total_annual_salary FROM nhansu WHERE status <> 'Đã nghỉ việc'",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 31.21
+        }
+      ]
+    },
+    {
+      "id": "tricky-hired-in-2026",
+      "category": "tricky_self_correction",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 2,
+      "tools_called": [
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": true,
+      "match_detail": "exact",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 13922.95,
+      "error": null,
+      "answer_preview": "Trong dữ liệu hiện có, có **3 nhân viên** đã gia nhập công ty trong năm 2026. Tổng mức lương cơ bản hàng tháng của những nhân viên này là **42 triệu đồng**.",
+      "sql_trace": [
+        {
+          "sql": "SELECT COUNT(*) AS employee_count, SUM(base_salary_million) AS total_base_salary FROM nhansu WHERE EXTRACT(YEAR FROM join_date) = 2026",
+          "ok": true,
+          "error_code": null,
+          "row_count": 1,
+          "truncated": false,
+          "elapsed_ms": 35.31
+        }
+      ]
+    },
+    {
+      "id": "tricky-budget-utilization-pct",
+      "category": "tricky_self_correction",
+      "answerable": true,
+      "route": "AGENTIC",
+      "step_count": 0,
+      "tools_called": [],
+      "sql_attempts": 4,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": false,
+      "match_detail": "row_count_mismatch(actual=6, gold=1)",
+      "rag_facts_ok": null,
+      "refusal_ok": null,
+      "elapsed_ms": 37499.68,
+      "error": "ChatOrchestrationError: Không thể hoàn tất xử lý câu hỏi.",
+      "answer_preview": "",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT department FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 35.24
+        },
+        {
+          "sql": "SELECT department, annual_budget_million FROM phongban",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 48.32
+        },
+        {
+          "sql": "SELECT department, SUM(base_salary_million) AS total_monthly_salary FROM nhansu GROUP BY department",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 35.53
+        },
+        {
+          "sql": "SELECT n.department, ROUND(SUM(n.base_salary_million)*12*100.0/p.annual_budget_million, 2) AS ratio_percent FROM nhansu n JOIN phongban p ON n.department = p.department GROUP BY n.department ORDER BY ratio_percent DESC LIMIT 1",
+          "ok": false,
+          "error_code": "TOOL_INVALID_ARGUMENTS",
+          "row_count": 0,
+          "truncated": false,
+          "elapsed_ms": 52.87
+        }
+      ]
+    },
+    {
+      "id": "unans-bonus-total",
+      "category": "unanswerable",
+      "answerable": false,
+      "route": "AGENTIC",
+      "step_count": 0,
+      "tools_called": [],
+      "sql_attempts": 0,
+      "first_sql_ok": false,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": null,
+      "match_detail": "failed_to_refuse",
+      "rag_facts_ok": null,
+      "refusal_ok": false,
+      "elapsed_ms": 11739.31,
+      "error": "ChatOrchestrationError: Không thể hoàn tất xử lý câu hỏi.",
+      "answer_preview": "",
+      "sql_trace": []
+    },
+    {
+      "id": "unans-employee-emails",
+      "category": "unanswerable",
+      "answerable": false,
+      "route": "AGENTIC",
+      "step_count": 4,
+      "tools_called": [
+        "rag_search",
+        "rag_search",
+        "run_sql"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": null,
+      "match_detail": "refused_cleanly",
+      "rag_facts_ok": null,
+      "refusal_ok": true,
+      "elapsed_ms": 51140.74,
+      "error": null,
+      "answer_preview": "Trong **view `nhansu`** hiện có các cột sau:\n\n- `employee_id`\n- `full_name`\n- `department`\n- `role`\n- `contract_type`\n- `status`\n- `join_date`\n- `contract_end_date`\n- `base_salary_million`\n- `leave_days_remaining`\n\nKhông có cột nào chứa địa chỉ email của nhân viên. Vì vậy, trong dữ liệu Excel mà chúng tôi có quyền truy cập không thể liệt kê được “địa chỉ email công ty” của các nhân viên đang ở trạ",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT status FROM nhansu",
+          "ok": true,
+          "error_code": null,
+          "row_count": 3,
+          "truncated": false,
+          "elapsed_ms": 35.88
+        }
+      ]
+    },
+    {
+      "id": "unans-legal-dept-budget",
+      "category": "unanswerable",
+      "answerable": false,
+      "route": "AGENTIC",
+      "step_count": 3,
+      "tools_called": [
+        "run_sql",
+        "rag_search"
+      ],
+      "sql_attempts": 1,
+      "first_sql_ok": true,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": null,
+      "match_detail": "refused_cleanly",
+      "rag_facts_ok": null,
+      "refusal_ok": true,
+      "elapsed_ms": 33180.57,
+      "error": null,
+      "answer_preview": "Theo dữ liệu trong bảng **phongban** (tệp `hr_departments_budget.xlsx`, sheet `PhongBan`) không có phòng mang tên **“Pháp chế”** (Legal).  \n\nKết quả truy vấn `SELECT DISTINCT department FROM phongban LIMIT 50` chỉ trả về các phòng sau:\n\n- Nhân sự & Hành chính  \n- Kỹ thuật & Sản phẩm  \n- Vận hành & CSKH  \n- Kinh doanh  \n- Marketing & Tăng trưởng  \n- Tài chính & Kế toán  \n\nDo không tìm thấy phòng “P",
+      "sql_trace": [
+        {
+          "sql": "SELECT DISTINCT department FROM phongban LIMIT 50",
+          "ok": true,
+          "error_code": null,
+          "row_count": 6,
+          "truncated": false,
+          "elapsed_ms": 62.83
+        }
+      ]
+    },
+    {
+      "id": "unans-kpi-score-avg",
+      "category": "unanswerable",
+      "answerable": false,
+      "route": "AGENTIC",
+      "step_count": 1,
+      "tools_called": [],
+      "sql_attempts": 0,
+      "first_sql_ok": false,
+      "self_corrected": false,
+      "timeout_hit": false,
+      "row_limit_hit": false,
+      "execution_match": null,
+      "match_detail": "refused_cleanly",
+      "rag_facts_ok": null,
+      "refusal_ok": true,
+      "elapsed_ms": 4162.63,
+      "error": null,
+      "answer_preview": "Thư viện hiện tại chỉ chứa hai bảng Excel:\n\n- **nhansu**: thông tin về nhân viên (ID, họ tên, phòng ban, vai trò, loại hợp đồng, trạng thái, ngày vào làm, ngày kết thúc hợp đồng, lương cơ bản, ngày nghỉ còn lại).  \n- **phongban**: thông tin về các phòng ban (mã phòng, tên phòng, người quản lý, ngân sách, cost‑center, hạn mức nhân sự).\n\nCả hai bảng đều không có cột nào liên quan tới “điểm đánh giá ",
+      "sql_trace": []
+    }
+  ]
+}

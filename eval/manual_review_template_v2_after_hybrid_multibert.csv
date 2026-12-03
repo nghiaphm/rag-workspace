@@ -1,0 +1,603 @@
+﻿id,category,is_decoy,should_refuse,question,key_points,retrieved_context_summary,model_answer,human_correct,human_faithful,human_refused,notes
+v2-oos-sick-leave-days,out_of_scope,False,True,"Theo quy chế nghỉ phép của công ty, nhân viên được nghỉ ốm hưởng nguyên lương tối đa bao nhiêu ngày mỗi năm?",,"[1] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[2] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[3] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[4] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An t",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-qdrant-quantization,out_of_scope,False,True,Hệ thống RAG Demo cấu hình Scalar Quantization hay Binary Quantization trên Qdrant Cloud như thế nào?,,"[1] (qdrant.md)
+# Qdrant Cloud
+
+Hệ thống RAG Demo dùng Qdrant Cloud làm vector database cho retrieval runtime.
+Collection ứng dụng mặc định có tên `rag_documents` và dùng cosine distance.
+Evaluation được cô lập trong collection riêng `rag_documents_eval`, không trộn với dữ liệu ứng dụng.
+MongoDB Atlas giữ document identity và active version; retriever chỉ cho phép các Qdrant points thuộc active version.
+
+---
+
+[2] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[3] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[4] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[5] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 23
+Document_ID: KB022
+Content: Company documents should be stored in the approved corporate cloud drive rather than personal cloud accounts. The corporate drive provides ",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-go-gogc-tuning,out_of_scope,False,True,What specific GOGC and GOMEMLIMIT values does the Go microservices paper recommend for production containers?,,"[1] (research_paper_2_go_microservices.pdf, page 0)
+Go-Based Microservices: Architecture, Reliability, and
+ Engineering Practices
+ Research Paper
+Abstract
+This paper examines the use of the Go programming language for microservice-based backend
+systems. It discusses Go's language and runtime characteristics, service boundaries, persistence,
+distributed-system failure modes, observability, testing, and deployment. The analysis emphasizes that
+microservices introduce substantial operational complexity and that architectural decisions should be
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 1)
+scaling, deployment, ownership, or reliability requirements justify the additional complexity.
+9. Conclusion
+Go offers useful characteristics for backend microservices, particularly its concurrency model, static typing,
+networking support, and operational simplicity. The strongest results come from combining these language
+features with deliberate service boundaries, explicit failure handling, observability, automated testing, and
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 0)
+microservices? (2) How should service boundaries be designed to reduce coupling? (3) Which operational
+capabilities are required for production services? (4) What trade-offs arise compared with a monolithic
+architecture?
+3. Methodology
+The paper uses an architecture-oriented analysis of common Go microservice patterns. The analysis considers
+HTTP APIs, gRPC-style service communication, relational p",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-vpn-protocol-wireguard,out_of_scope,False,True,Corporate VPN của công ty chạy trên giao thức WireGuard hay OpenVPN và sử dụng cổng UDP nào?,,"[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[3] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[4] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[5] (hr-leave-policy.md)
+## 1. Chế độ nghỉ phép năm
+
+- Nhân viên ký hợp đồng lao động chính thức và làm việc đủ ",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-oos-backup-encryption-kms,out_of_scope,False,True,"According to KB029, are daily production database backups encrypted using AWS KMS customer-managed keys or AES-256-GCM?",,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 29
+Document_ID: KB028
+Content: Secrets such as database passwords, API keys, and signing keys must not be committed to source control. Applications should receive secrets through the approved secret-management system or protected deployment variables.
+Example_Query: Where should API keys and database passwords be stored?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 30
+Document_ID: KB029
+Content: Production databases are backed up daily. Full backups are retained for 30 days. Critical databases also use point-in-time recovery when supported. Failed backup jobs generate an alert.
+Example_Query: How often are production databases backed up?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 36
+Document_ID: KB035
+Content: Production services are monitored using application metrics, infrastructure metrics, logs, and alerts. Important metrics include request latency, error rate, request volume, CPU usage, memory usage, and dependency failures.
+Example_Query: What should be monitored for a production service?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deployments are performed through the approved CI/CD pipeline. Developers should not manually copy application binaries to production servers. The pipeline records the version, deployment time, and deployment result.
+Example_Query: How are applicatio",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-decoy-leave-cashout-exception,single_doc_lookup,True,False,"Ngày phép năm tồn chuyển sang năm sau có bao giờ được quy đổi thành tiền mặt không, hay tuyệt đối không có ngoại lệ?",Không quy đổi thành tiền mặt sau khi hết hiệu lực (31/03) | Ngoại lệ: trừ trường hợp chấm dứt hợp đồng lao động theo quy định,"[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[3] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.
+- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.
+
+---
+
+[4] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng p","Theo quy định, ngày phép còn lại được chuyển sang năm sau **phải được sử dụng hết trước ngày 31/03** của năm kế tiếp; sau thời điểm này chúng sẽ tự động mất hiệu lực và **không được quy đổi thành tiền mặt**, trừ khi xảy ra **trường hợp chấm dứt hợp đồng lao động theo quy định**. [1]",,,,
+v2-decoy-probation-salary-pct,single_doc_lookup,True,False,"Trong thời gian thử việc, nhân viên được hưởng bao nhiêu phần trăm lương cơ bản chính thức và thời gian thử việc tối đa cho vị trí yêu cầu trình độ đại học là bao lâu?",85% mức lương cơ bản chính thức | Tối đa 60 ngày theo lịch,"[1] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[2] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[3] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).
+- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.
+
+---
+
+[4] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ","Trong thời gian thử việc, nhân viên được hưởng mức lương **85 %** mức lương cơ bản chính thức của vị trí tuyển dụng và thời gian thử việc tối đa cho các vị trí yêu cầu trình độ cao đẳng hoặc đại học là **60 ngày**【5】.",,,,
+v2-decoy-legal-hold-email,table_excel_content,True,False,Can an employee manually delete business emails that are subject to a legal hold once they are older than seven years?,No; employees must not manually delete emails subject to a legal hold | Business email is retained for seven years unless a different period is required by legal or regulatory obligations,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 22
+Document_ID: KB021
+Content: Business email is retained for seven years unless a different period is required by legal or regulatory obligations. Employees must not manually delete emails subject to a legal hold.
+Example_Query: How long are business emails retained?
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 0)
+facilities that are directly relevant to backend services.
+4.2 API and application structure
+A maintainable service can separate transport concerns from application and domain logic. HTTP handlers
+should translate external requests into application operations rather than containing substantial business rules.
+Dependency injection through constructors makes dependencies explicit and improves testability.
+4.3 Persistence and transactions
+
+---
+
+[3] (research_paper_2_go_microservices.pdf, page 1)
+Database access should be isolated behind clear application-facing abstractions where this improves testability
+and domain separation. Transactions should be scoped to a business operation and errors should be handled
+explicitly. Connection pooling, timeouts, and migration management are operational requirements rather than
+optional refinements.
+5. Distributed-System Concerns
+Microservices introduce network boundaries, so failures that are impossible inside a single process become
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 28
+Document_ID: KB027
+Content: Production deploym","Không. Theo tài liệu, các email doanh nghiệp được lưu trữ trong bảy năm và **nhân viên không được phép tự xóa các email đang nằm trong trạng thái legal hold**, bất kể độ tuổi của chúng. [1]",,,,
+v2-decoy-emergency-change-record,table_excel_content,True,False,"Mọi thay đổi trên hệ thống production có bắt buộc phải có change record phê duyệt trước không, hay có trường hợp ngoại lệ nào?",Production changes must have an approved change record | Exception: unless they qualify as an emergency change,"[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (security-incident-sop.txt)
+3. Quản lý và xoay vòng khóa API (API Key Rotation)
+- Mọi khóa API dịch vụ tích hợp (API Key / Service Token) bắt buộc phải xoay vòng định kỳ tối đa mỗi 90 ngày một lần.
+- Khi phát hiện khóa API xuất hiện trong nhật ký hoặc kho mã nguồn công khai, khóa đó phải được thu hồi (revoke) khẩn cấp trong vòng 5 phút.
+
+---
+
+[3] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[4] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố M",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-decoy-vaswani-2017-ref,single_doc_lookup,True,False,"Is the paper 'Attention Is All You Need' cited in the indexed RAG research paper, and which author/year is listed?","Yes, cited as reference [2] | Vaswani, A., et al. (2017)","[1] (research_paper_1_ai_rag.pdf, page 0)
+an LLM. This paper examines the architecture, benefits, limitations, and practical design considerations of RAG
+systems.
+2. Research Questions
+This paper investigates three questions: (1) How does RAG improve the factual grounding of LLM responses? (2)
+Which stages of a RAG pipeline have the greatest effect on answer quality? (3) What engineering trade-offs arise
+when RAG is deployed in real applications?
+3. Methodology
+
+---
+
+[2] (research_paper_2_go_microservices.pdf, page 0)
+library.
+This paper examines how Go can be used to build maintainable microservices and focuses on service
+boundaries, API design, concurrency, persistence, observability, and deployment. The goal is not to argue that
+microservices are universally superior, but to identify engineering conditions under which Go-based services can
+be effective.
+2. Research Questions
+The study addresses four questions: (1) Which Go language and runtime characteristics are useful for
+
+---
+
+[3] (research_paper_1_ai_rag.pdf, page 1)
+A useful engineering approach is to create a small benchmark containing representative user questions and
+expected evidence. Changes to chunk size, embedding model, retriever, reranker, or prompt can then be
+compared against the same benchmark rather than judged only by anecdotal examples.
+7. Discussion
+The central lesson is that RAG is a system architecture rather than a single model. Improving the LLM while
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 1)",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-decoy-noncritical-after-hours,table_excel_content,True,False,Nếu nhân viên gửi yêu cầu hỗ trợ IT không khẩn cấp ngoài khung giờ 08:00–18:00 từ thứ Hai đến thứ Sáu thì bộ phận IT xử lý thế nào?,Handled on the next business day | Only critical incidents are monitored outside normal service hours (08:00–18:00 Monday–Friday),"[1] (remote_work_policy_v2.md)
+## 3. Hỗ trợ thiết bị làm việc tại nhà
+- Công ty hỗ trợ một lần tối đa **5.000.000 VNĐ** cho màn hình, ghế công thái học hoặc phụ kiện làm việc tại nhà.
+
+## 4. Thời hạn phê duyệt của quản lý
+- Đơn xin làm việc từ xa phải được gửi trước ít nhất **24 giờ** (1 ngày làm việc) để quản lý trực tiếp phê duyệt.
+
+---
+
+[2] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[3] (hr-leave-policy.md)
+## 3. Thời gian và mức lương thử việc
+
+- Đối với vị trí chuyên môn yêu cầu trình độ từ cao đẳng, đại học trở lên, thời gian thử việc tối đa là **60 ngày** theo lịch.
+- Trong thời gian thử việc, nhân viên được hưởng mức lương bằng **85%** mức lương cơ bản chính thức của vị trí tuyển dụng.
+- Trong thời gian thử việc, ngày phép năm chưa được kích hoạt nhưng vẫn bắt đầu được tích lũy nếu nhân viên ký hợp đồng chính thức ngay sau khi đạt yêu cầu thử việc.
+
+---
+
+[4] (remote_work_policy_v2.md)
+# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)
+
+> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.
+
+## 1. Số ngày làm việc từ xa (WFH)
+- Nhân viên chính thức được phép làm việ",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-sem-multi-prod-deploy-safety,multi_doc_synthesis,False,False,"Tổng hợp từ IT Knowledge Base và bài báo Go microservices, một quy trình triển khai lên production an toàn cần có những cơ chế kiểm soát và khôi phục nào?",Deploy via approved CI/CD pipeline (no manual copying of binaries) | Approved change record (unless emergency) and documented rollback procedure before deployment | Health checks and mechanisms for safe rollback,"[1] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[2] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[3] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[4] (research_paper_2_go_microservices.pdf, page 0)
+library.
+This paper examines how Go can be used to build maintainable microservices and focuses on service
+boundaries, API design, concurrency, persistence, observability, and deployment. The goal is not to argue that
+microservices are universally superior, but to identify engineering conditions under which Go-based services can
+be effective.
+2. Research Questions
+The study addresses four questions: (1) Which Go language and runtime characteristics are useful",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-lex-nodiacritics-kb016-usb,multilingual_diacritics,False,False,du lieu Restricted theo KB016 khong duoc luu o nhung noi nao va chia se ra ngoai can gi?,"Must not be stored in personal cloud storage, personal email accounts, or unmanaged USB devices | External sharing requires authorization from the data owner","[1] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[2] (remote_work_policy_v2.md)
+# Chính sách Làm việc Từ xa (Remote Work Policy) — Phiên bản v2 (Đang áp dụng)
+
+> Lưu ý: Tài liệu giả lập phục vụ kiểm thử Active-Version Filtering trong RAG Workspace. Phiên bản **v2** thay thế hoàn toàn phiên bản **v1**.
+
+## 1. Số ngày làm việc từ xa (WFH)
+- Nhân viên chính thức được phép làm việc từ xa tối đa **2 ngày mỗi tuần** (Thứ Tư và Thứ Sáu).
+
+## 2. Giờ làm việc cốt lõi (Core Hours)
+- Khung giờ kết nối trực tuyến bắt buộc là từ **09:30 đến 16:30**.
+
+---
+
+[3] (llm-embedding.md)
+# LLM và embedding provider
+
+LLM baseline được gọi qua OpenRouter và cấu hình bằng biến LLM_MODEL.
+Embedding baseline dùng model gemini-embedding-001 của Google.
+Vector của gemini-embedding-001 có 3072 chiều.
+Khi đổi embedding model thì phải re-index toàn bộ dữ liệu.
+Provider embedding được cấu hình độc lập với provider LLM.
+
+---
+
+[4] (chunking.md)
+# Chiến lược chunking
+
+Chiến lược chia văn bản mặc định là RecursiveCharacterTextSplitter.
+Giá trị mặc định của chunk_size là 500 ký tự.
+Giá trị mặc định của chunk_overlap là 50 ký tự.
+Hai giá trị này được đọc từ file cấu hình, không hard-code trong code.
+Chunk quá lớn làm loãng ngữ cảnh, còn chunk quá nhỏ làm mất ngữ cảnh.
+
+---
+
+[5] (security",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-lex-arxiv-2312-10997,single_doc_lookup,False,False,"Which survey paper in the references has identifier arXiv:2312.10997, who is the first author, and what year was it published?","Gao, Y., et al. | 2023 | Retrieval-Augmented Generation for Large Language Models: A Survey","[1] (research_paper_2_go_microservices.pdf, page 0)
+Go-Based Microservices: Architecture, Reliability, and
+ Engineering Practices
+ Research Paper
+Abstract
+This paper examines the use of the Go programming language for microservice-based backend
+systems. It discusses Go's language and runtime characteristics, service boundaries, persistence,
+distributed-system failure modes, observability, testing, and deployment. The analysis emphasizes that
+microservices introduce substantial operational complexity and that architectural decisions should be
+
+---
+
+[2] (research_paper_1_ai_rag.pdf, page 0)
+an LLM. This paper examines the architecture, benefits, limitations, and practical design considerations of RAG
+systems.
+2. Research Questions
+This paper investigates three questions: (1) How does RAG improve the factual grounding of LLM responses? (2)
+Which stages of a RAG pipeline have the greatest effect on answer quality? (3) What engineering trade-offs arise
+when RAG is deployed in real applications?
+3. Methodology
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 26
+Document_ID: KB025
+Content: Changes to production repositories must be submitted through a pull request. A pull request should include a clear description, testing information, and references to the related work item. Direct pushes to protected production branches are not allowed.
+Example_Query: What is required before merging code?
+
+---
+
+[4] (research_paper_1_ai_rag.pdf, page 0)
+Retrieval-Augmented G",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-lex-kb037-only-id,table_excel_content,False,False,Mục KB037 trong Enterprise IT Knowledge Base quy định những nội dung bắt buộc nào?,"Production changes must have an approved change record unless they qualify as an emergency change | The change record must describe the reason, affected systems, implementation plan, validation steps, and rollback plan","[1] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo quy định).
+
+## 3. Thời gian và mức lương thử việc
+
+---
+
+[2] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[3] (security-incident-sop.txt)
+3. Quản lý và xoay vòng khóa API (API Key Rotation)
+- Mọi khóa API dịch vụ tích hợp (API Key / Service Token) bắt buộc phải xoay vòng định kỳ tối đa mỗi 90 ngày một lần.
+- Khi phát hiện khóa API xuất hiện trong nhật ký hoặc kho mã nguồn công khai, khóa đó phải được thu hồi (revoke) khẩn cấp trong vòng 5 phút.
+
+---
+
+[4] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[5] (enterprise_it_knowledge_base.xlsx)
+Sheet: Know",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-sem-multi-secrets-and-logging,multi_doc_synthesis,False,False,"Across the IT Knowledge Base and the security incident SOP, how should teams protect secrets in code and logs, and what must happen if an API key leaks publicly?","Secrets must not be committed to source control and should be injected via secret-management or protected deployment variables | Secrets, passwords, and authentication tokens must not be logged | Exposed API keys must be revoked within 5 minutes and rotated at least every 90 days","[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 15
+Document_ID: KB014
+Content: A lost or stolen company laptop or phone must be reported to the IT Service Desk immediately. The security team can remotely disable access and, when supported, initiate a remote lock or wipe.
+Example_Query: What should I do if I lose my company laptop?
+
+---
+
+[2] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 36
+Document_ID: KB035
+Content: Production services are monitored using application metrics, infrastructure metrics, logs, and alerts. Important metrics include request latency, error rate, request volume, CPU usage, memory usage, and dependency failures.
+Example_Query: What should be monitored for a production service?
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 35
+Document_ID: KB034
+Content: Production services should write structured logs containing a timestamp, severity, service name, request or correlation identifier, and useful event information. Secrets, passwords, authentication tokens, and sensitive personal data must not be logged.
+Example_Query: What information should production logs contain?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 3
+Document_ID: KB002
+Content: Company passwords must be at least 12 characters long and contain uppercase letters, lowercase letters, numbers, and special characters. Employees must not reuse company passwords on personal websites or share passwords with colle",Không tìm thấy thông tin trong tài liệu.,,,,
+v2-lex-nodiacritics-kb032-registry,multilingual_diacritics,False,False,KB032 quy dinh gi ve private container registry va immutable version tags khi release production?,Production container images must be stored in the approved private container registry | Images should use immutable version tags | The latest tag should not be the only reference for a production release,"[1] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 33
+Document_ID: KB032
+Content: Production container images must be stored in the approved private container registry. Images should use immutable version tags for production deployments. The latest tag should not be the only reference for a production release.
+Example_Query: Where should production Docker images be stored?
+
+---
+
+[2] (hr-leave-policy.md)
+# Quy chế Nghỉ phép và Thử việc (Tài liệu Giả lập Đánh giá RAG)
+
+> Lưu ý: Đây là tài liệu quy chế nhân sự tổng hợp giả lập 100% phục vụ kiểm thử hệ thống RAG Workspace, không chứa dữ liệu cá nhân hay quy định nội bộ thật.
+
+## 1. Chế độ nghỉ phép năm
+
+---
+
+[3] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 38
+Document_ID: KB037
+Content: Production changes must have an approved change record unless they qualify as an emergency change. The record should describe the reason, affected systems, implementation plan, validation steps, and rollback plan.
+Example_Query: What information belongs in a production change request?
+
+---
+
+[4] (enterprise_it_knowledge_base.xlsx)
+Sheet: Knowledge Base
+Row: 26
+Document_ID: KB025
+Content: Changes to production repositories must be submitted through a pull request. A pull request should include a clear description, testing information, and references to the related work item. Direct pushes to protected production branches are not allowed.
+Example_Query: What is required before merging code?
+
+---
+
+[5] (enterprise_it_k","KB032 quy định rằng:
+
+- Các image container dùng cho môi trường production **phải được lưu trữ trong registry container riêng tư đã được phê duyệt**.  
+- Khi triển khai production, **image phải sử dụng các tag phiên bản bất biến (immutable version tags)**, nghĩa là tag không thay đổi nội dung của image.  
+- **Không được chỉ tham chiếu tới tag `latest`** duy nhất cho một bản phát hành production; cần sử dụng các tag phiên bản cụ thể để đảm bảo tính ổn định và có thể truy vết.  
+
+[1]",,,,
+v2-lex-sop-sec-01-code,single_doc_lookup,False,False,Tài liệu mã SOP-SEC-01 quy định nếu sự cố mức P1 chưa được cô lập sau bao nhiêu phút thì phải leo thang lên vai trò nào?,30 phút | Trưởng bộ phận An toàn thông tin (SOC Lead),"[1] (security-incident-sop.txt)
+2. Chính sách mật khẩu và xác thực đa yếu tố (MFA)
+- Mật khẩu tài khoản nội bộ bắt buộc có độ dài tối thiểu 12 ký tự, bao gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.
+- Toàn bộ tài khoản quản trị hệ thống, tài khoản truy cập từ xa qua VPN và kho mã nguồn bắt buộc kích hoạt xác thực đa yếu tố MFA.
+
+---
+
+[2] (security-incident-sop.txt)
+QUY TRÌNH CHUẨN ỨNG PHÓ SỰ CỐ AN TOÀN THÔNG TIN (SOP-SEC-01 — GIẢ LẬP)
+Lưu ý: Tài liệu vận hành giả lập 100% phục vụ đánh giá hệ thống RAG, không chứa thông tin hạ tầng hay danh tính thật.
+
+---
+
+[3] (security-incident-sop.txt)
+1. Phân loại mức độ và SLA phản hồi sự cố
+- Sự cố mức P1 (Nghiêm trọng / Ngừng dịch vụ diện rộng hoặc nghi ngờ rò rỉ dữ liệu): Đội ngũ trực vận hành an ninh mạng phải phản hồi ban đầu trong vòng 15 phút kể từ thời điểm cảnh báo được kích hoạt.
+- Nếu sự cố mức P1 chưa được cô lập trong vòng 30 phút, ca trực bắt buộc phải leo thang ngay lập tức lên Trưởng bộ phận An toàn thông tin (SOC Lead).
+- Sự cố mức P2 (Ảnh hưởng cục bộ): Thời gian phản hồi ban đầu tối đa 60 phút.
+
+---
+
+[4] (hr-leave-policy.md)
+## 2. Chuyển ngày phép tồn sang năm kế tiếp
+
+- Nhân viên được phép chuyển tối đa **5 ngày** phép năm chưa sử dụng hết sang quý I của năm kế tiếp.
+- Toàn bộ số ngày phép chuyển sang năm sau bắt buộc phải sử dụng hết trước ngày **31/03** hàng năm; sau thời điểm 31/03, số phép tồn từ năm trước sẽ tự động hết hiệu lực và không quy đổi thành tiền mặt (trừ trường hợp chấm dứt hợp đồng lao động theo ","Theo SOP‑SEC‑01, nếu sự cố mức P1 chưa được cô lập trong vòng **30 phút**, ca trực phải **leo thang ngay lên Trưởng bộ phận An toàn thông tin (SOC Lead)**. [3]",,,,

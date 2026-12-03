@@ -2,29 +2,48 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from langchain_core.callbacks import CallbackManagerForRetrieverRun
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
 from langchain_core.retrievers import BaseRetriever
-from pydantic import ConfigDict
+from pydantic import ConfigDict, field_validator
 
 from app.shared.config import settings
 from app.rag.embeddings import get_embeddings
 from app.rag.vector_index import VectorFilter, VectorIndex
+
+RetrievalMode = Literal["auto", "dense", "sparse", "hybrid"]
+_VALID_RETRIEVAL_MODES: frozenset[str] = frozenset({"auto", "dense", "sparse", "hybrid"})
 
 
 class QdrantActiveVersionRetriever(BaseRetriever):
     """Retrieve only points whose version is currently active in MongoDB."""
 
     vector_index: Any
-    embeddings: Any
+    embeddings: Any | None = None
     repository: Any | None = None
     active_version_ids: tuple[str, ...] | None = None
     top_k: int = 5
+    retrieval_mode: RetrievalMode = "auto"
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    @field_validator("retrieval_mode")
+    @classmethod
+    def _validate_retrieval_mode(cls, value: str) -> str:
+        mode = value.strip().lower()
+        if mode not in _VALID_RETRIEVAL_MODES:
+            raise ValueError(
+                f"retrieval_mode phải là một trong {sorted(_VALID_RETRIEVAL_MODES)}"
+            )
+        return mode
+
+    def _effective_retrieval_mode(self) -> str:
+        if self.retrieval_mode != "auto":
+            return self.retrieval_mode
+        return "hybrid" if getattr(settings, "hybrid_search_enabled", False) else "dense"
 
     def _allowed_versions(self) -> tuple[str, ...]:
         if self.active_version_ids is not None:
@@ -42,22 +61,34 @@ class QdrantActiveVersionRetriever(BaseRetriever):
         version_ids = self._allowed_versions()
         if not version_ids:
             return []
-        query_vector = self.embeddings.embed_query(query)
         filters = VectorFilter(version_ids=version_ids)
-        if getattr(settings, "hybrid_search_enabled", False):
+        mode = self._effective_retrieval_mode()
+        if mode == "sparse":
             results = self.vector_index.query_hybrid(
                 query_text=query,
-                query_vector=query_vector,
+                query_vector=None,
                 limit=self.top_k,
                 filters=filters,
                 rrf_k=getattr(settings, "hybrid_rrf_k", 60),
             )
         else:
-            results = self.vector_index.query(
-                query_vector,
-                limit=self.top_k,
-                filters=filters,
-            )
+            if self.embeddings is None:
+                raise ValueError("Embeddings client chưa sẵn sàng cho dense/hybrid retrieval")
+            query_vector = self.embeddings.embed_query(query)
+            if mode == "hybrid":
+                results = self.vector_index.query_hybrid(
+                    query_text=query,
+                    query_vector=query_vector,
+                    limit=self.top_k,
+                    filters=filters,
+                    rrf_k=getattr(settings, "hybrid_rrf_k", 60),
+                )
+            else:
+                results = self.vector_index.query(
+                    query_vector,
+                    limit=self.top_k,
+                    filters=filters,
+                )
         documents: list[Document] = []
         seen_parents: set[str] = set()
         parent_child_active = getattr(settings, "parent_child_enabled", False)
@@ -101,6 +132,7 @@ def get_retriever(
     active_version_ids: tuple[str, ...] | None = None,
     collection_name: str | None = None,
     top_k: int | None = None,
+    retrieval_mode: RetrievalMode = "auto",
 ) -> BaseRetriever:
     """Compose the production or isolated-evaluation Qdrant retriever."""
     resolved_index = vector_index
@@ -118,12 +150,18 @@ def get_retriever(
             raise ValueError("MongoDB database chưa sẵn sàng")
         from app.documents.repository import MongoDocumentRepository
         resolved_repository = MongoDocumentRepository(database)
+    resolved_embeddings = (
+        embeddings
+        if embeddings is not None
+        else (None if retrieval_mode == "sparse" else get_embeddings())
+    )
     return QdrantActiveVersionRetriever(
         vector_index=resolved_index,
-        embeddings=embeddings if embeddings is not None else get_embeddings(),
+        embeddings=resolved_embeddings,
         repository=resolved_repository,
         active_version_ids=active_version_ids,
         top_k=top_k if top_k is not None else (
             settings.reranker_candidate_top_k if getattr(settings, "reranker_enabled", False) else settings.top_k
         ),
+        retrieval_mode=retrieval_mode,
     )
